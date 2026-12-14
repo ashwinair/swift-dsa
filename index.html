@@ -31,7 +31,7 @@
   html { scroll-padding-top: 110px; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif; overflow-x: clip; }
   a { color: var(--accent); }
-  .page { max-width: 210mm; margin: 24px auto; background: var(--paper); padding: clamp(22px, 6vw, 72px) clamp(16px, 6vw, 76px); box-shadow: 0 2px 18px rgba(0,0,0,.08); }
+  .page { max-width: var(--pw, 1060px); margin: 24px auto; background: var(--paper); padding: clamp(22px, 6vw, 72px) clamp(16px, 6vw, 76px); box-shadow: 0 2px 18px rgba(0,0,0,.08); }
   h1, h2, h3, h4, .sans, nav, th, button, input, select, .chip, .box b, .lbl { font-family: var(--sans); }
   h2 { font-size: clamp(28px, 5vw, 38px); line-height: 1.08; margin: 0 0 6px; letter-spacing: -0.4px; }
   h2 .num { color: var(--accent); margin-right: 12px; }
@@ -126,7 +126,78 @@
   .lt p { margin: 4px 0 0; font-size: 16px; }
   .lt .lt-l { font: 14.5px var(--sans); }
   .lt.done .lt-h b { color: var(--muted); text-decoration: line-through; }
-  #themeBtn { font: 600 14px var(--sans); background: var(--soft); color: var(--ink); border: 1px solid var(--rule); padding: 8px 12px; border-radius: 6px; cursor: pointer; min-height: 40px; }
+  .tbtn { font: 600 14px var(--sans); background: var(--soft); color: var(--ink); border: 1px solid var(--rule); padding: 8px 12px; border-radius: 6px; cursor: pointer; min-height: 40px; white-space: nowrap; }
+  .tbtn[aria-expanded=true] { border-color: var(--accent); color: var(--accent); }
+  .tbtn.warn { border-color: var(--accent); }
+  .bk { position: relative; }
+  .mydata.pop { position: absolute; right: 0; top: calc(100% + 8px); width: min(390px, calc(100vw - 24px)); margin: 0; background: var(--paper); box-shadow: 0 10px 34px rgba(0,0,0,.22); z-index: 40; line-height: 1.5; }
+  .mydata.pop[hidden] { display: none; }
+  .mydata.pop > b { padding-right: 34px; }
+  .xbtn { border: 0; background: none; color: var(--muted); font: 16px/1 var(--sans); width: 34px; height: 34px; border-radius: 7px; cursor: pointer; flex: none; }
+  .xbtn:hover { background: var(--soft); color: var(--ink); }
+  #bkClose { position: absolute; top: 8px; right: 8px; }
+  .shead { display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 0 16px; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+
+  /* Sidebar */
+  .side { font-family: var(--sans); background: var(--paper); display: flex; flex-direction: column; }
+  .sbox { position: relative; padding: 14px 14px 10px; border-bottom: 1px solid var(--rule); }
+  .sbox input { width: 100%; font-size: 16px; padding: 9px 34px 9px 11px; border: 1px solid var(--rule); border-radius: 8px; background: var(--soft); color: var(--ink); min-height: 42px; }
+  .sbox kbd { position: absolute; right: 24px; top: 24px; font: 12px var(--mono); color: var(--muted); border: 1px solid var(--rule); border-radius: 4px; padding: 0 5px; }
+  .sres { padding: 6px 8px 12px; overflow: auto; }
+  .sres .cnt { font-size: 13px; color: var(--muted); padding: 4px 8px 8px; }
+  .sres a { display: block; padding: 8px; border-radius: 7px; text-decoration: none; color: var(--ink); }
+  .sres a:hover, .sres a:focus-visible, .sres a.first { background: var(--soft); }
+  .sres .rt { font-weight: 600; font-size: 14.5px; }
+  .sres .rk { font-size: 12px; color: var(--accent); font-weight: 600; margin-right: 6px; text-transform: uppercase; letter-spacing: .3px; }
+  .sres .rs { font-size: 13px; color: var(--muted); margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .sres mark { background: var(--accent-soft); color: inherit; border-radius: 2px; }
+  .stree { overflow: auto; padding: 8px 8px 30px; flex: 1; }
+  .stree ul { list-style: none; margin: 0; padding: 0; }
+  .stree .trow { display: flex; align-items: center; border-radius: 7px; }
+  .stree .trow:hover { background: var(--soft); }
+  .stree .tog { flex: none; width: 28px; height: 32px; border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 12px; border-radius: 6px; transition: transform .15s; }
+  .stree .tog[aria-expanded=true] { transform: rotate(90deg); }
+  .stree .tog.none { visibility: hidden; }
+  .stree .trow a { flex: 1; display: flex; gap: 8px; align-items: baseline; padding: 6px 6px 6px 0; color: var(--ink); text-decoration: none; font-size: 14.5px; line-height: 1.3; }
+  .stree .tn { color: var(--accent); font-weight: 700; min-width: 1.4em; font-size: 13px; }
+  .stree .tc { margin-left: auto; font-size: 12px; color: var(--muted); font-weight: 500; }
+  .stree li.on > .trow { background: var(--accent-soft); }
+  .stree li.on > .trow a { font-weight: 600; }
+  .stree .sub { margin: 2px 0 6px 36px; border-left: 1px solid var(--rule); }
+  .stree .sub a { display: block; padding: 5px 10px; font-size: 13.5px; color: var(--muted); text-decoration: none; border-radius: 0 6px 6px 0; line-height: 1.3; }
+  .stree .sub a:hover { color: var(--ink); background: var(--soft); }
+  .stree .sub a.on { color: var(--accent); border-left: 2px solid var(--accent); margin-left: -1px; }
+  .flash { animation: flash 1.6s ease-out; }
+  @keyframes flash { 0%, 30% { background: var(--accent-soft); box-shadow: 0 0 0 6px var(--accent-soft); } 100% { background: transparent; box-shadow: 0 0 0 6px transparent; } }
+  #sideBtn { display: none; }
+  .sicon { display: none; place-items: center; width: 36px; height: 36px; border: 1px solid var(--rule); border-radius: 8px; color: var(--muted); font-size: 18px; }
+  .stree li.sep { border-top: 1px solid var(--rule); margin: 8px 6px; }
+  @media (min-width: 1100px) {
+    .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+    .side { position: sticky; top: var(--hh, 58px); height: calc(100vh - var(--hh, 58px)); border-right: 1px solid var(--rule); }
+    nav.scroll { display: none; }
+    html { scroll-padding-top: calc(var(--hh, 58px) + 16px); }
+    main .page { margin-left: max(28px, calc((100% - var(--pw, 1060px)) / 2)); margin-right: max(28px, calc((100% - var(--pw, 1060px)) / 2)); }
+    body.side-off .layout { grid-template-columns: 56px minmax(0, 1fr); }
+    body.side-off .side { width: 56px; z-index: 30; overflow: hidden; transition: width .16s ease .1s, box-shadow .16s ease .1s; }
+    body.side-off .side:hover, body.side-off .side:focus-within { width: 310px; box-shadow: 10px 0 32px rgba(0,0,0,.22); }
+    body.side-off .side .stree a, body.side-off .side .shead { white-space: nowrap; }
+    body.side-off .side:not(:hover):not(:focus-within) :is(.shead span, .sbox input, .sbox kbd, .sres, .tc, .tog, .sub, .trow a > span:not(.tn)) { display: none !important; }
+    body.side-off .side:not(:hover):not(:focus-within) .sicon { display: grid; }
+    body.side-off .side:not(:hover):not(:focus-within) .shead { justify-content: center; padding: 10px 0 0; }
+    body.side-off .side:not(:hover):not(:focus-within) .sbox { padding: 8px 0; display: grid; place-items: center; }
+    body.side-off .side:not(:hover):not(:focus-within) .stree { padding: 6px 4px 30px; scrollbar-width: none; }
+    body.side-off .side:not(:hover):not(:focus-within) .trow a { justify-content: center; padding: 7px 0; }
+    body.side-off .side:not(:hover):not(:focus-within) .tn { min-width: 0; font-size: 14px; }
+  }
+  @media (max-width: 1099px) {
+    #sideBtn { display: inline-block; }
+    .side { position: fixed; inset: 0 auto 0 0; width: min(330px, 88vw); z-index: 50; box-shadow: 0 0 40px rgba(0,0,0,.3); transform: translateX(-105%); visibility: hidden; transition: transform .2s, visibility .2s; }
+    .side.open { transform: none; visibility: visible; }
+    .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 45; }
+    .scrim[hidden] { display: none; }
+  }
+  @media (max-width: 560px) { .prog { order: 9; flex-basis: 100%; margin-left: 0; } }
   .mydata { border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; margin: 18px 0; font-family: var(--sans); font-size: 15px; }
   .mydata .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .mydata button, .mydata label.btn { font: 600 14px var(--sans); border: 1px solid var(--rule); background: var(--soft); color: var(--ink); border-radius: 7px; padding: 9px 14px; min-height: 40px; cursor: pointer; display: inline-flex; align-items: center; }
@@ -163,8 +234,10 @@
   @media print {
     :root { color-scheme: light !important; }
     body { background: #fff; color: #000; font-size: 11pt; }
-    .page { margin: 0; padding: 0; box-shadow: none; max-width: none; }
-    .top, .filters, .copy, #trackerTable, footer { display: none !important; }
+    .page { margin: 0; padding: 0; box-shadow: none; max-width: none !important; }
+    .top, .filters, .copy, #trackerTable, footer, .side, .scrim { display: none !important; }
+    .layout { display: block !important; }
+    main .page { margin: 0 !important; }
     a { color: inherit; text-decoration: none; }
     pre { white-space: pre-wrap; font-size: 8.8pt; }
     .pr input, .lt input, .star, .mydata, .pr .mynote:not(.filled) { display: none !important; }
@@ -181,15 +254,43 @@
 
 <header class="top">
   <div class="bar">
+    <button id="sideBtn" class="tbtn" type="button" aria-expanded="false" aria-controls="side">☰ Topics</button>
     <a class="brand" href="#start"><b>Swift</b> DSA handbook</a>
     <span class="prog" id="navProg">Blind 75: <strong>0</strong>/75 · Extras: <strong>0</strong></span>
-    <button id="themeBtn" type="button" aria-label="Colour theme: auto">◐ Auto</button>
+    <button id="themeBtn" class="tbtn" type="button" aria-label="Colour theme: auto">◐ Auto</button>
+    <div class="bk">
+      <button id="bkBtn" class="tbtn" type="button" aria-expanded="false" aria-controls="myData">⤓ Backup</button>
+    <div class="mydata pop" id="myData" hidden role="dialog" aria-label="Backup and restore">
+      <button type="button" id="bkClose" class="xbtn" aria-label="Close backup menu">✕</button>
+        <b>Your data stays in this browser.</b> Problem and Swift-topic ticks, ★ revisit marks and your notes are saved in this browser's local storage. Nothing is uploaded or sent anywhere, and nobody else who opens this page can see them. Clearing site data, private windows or a different browser start empty, so download a backup now and then.
+        <div class="btns">
+          <button type="button" id="dExport">Download backup</button>
+          <label class="btn">Restore backup<input type="file" id="dImport" accept="application/json,.json" hidden></label>
+          <button type="button" id="dReset" class="danger">Erase my data</button>
+        </div>
+        <div class="msg" id="dMsg" role="status"></div>
+      </div>
+    </div>
     <button id="printBtn" type="button">Save as PDF</button>
   </div>
   <nav class="scroll" aria-label="Sections">
     <a href="#start">Start</a><a href="#swift">Learn Swift</a><a href="#c1">Swift DSA</a><a href="#c2">Big-O</a><a href="#c3">Arrays</a><a href="#c4">Hashing</a><a href="#c5">Stacks</a><a href="#c6">Lists</a><a href="#c7">Sorting</a><a href="#c8">Bin. search</a><a href="#c9">Trees</a><a href="#c10">Heaps</a><a href="#c11">Graphs</a><a href="#c12">Backtracking</a><a href="#c13">DP</a><a href="#c14">Greedy</a><a href="#c15">Tries</a><a href="#c16">Bits</a><a href="#cheat">Cheat sheet</a><a href="#kit">Paste kit</a><a href="#tracker">Problems</a><a href="#plan">Plan</a>
   </nav>
 </header>
+
+<div class="layout">
+<aside class="side" id="side" aria-label="Topics and search">
+  <div class="shead"><span>Topics</span><button type="button" id="sideClose" class="xbtn" aria-label="Close topics sidebar" title="Hide sidebar">✕</button></div>
+  <div class="sbox">
+    <input type="search" id="sq" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off">
+    <kbd>/</kbd>
+    <span class="sicon" aria-hidden="true">⌕</span>
+  </div>
+  <div id="sres" class="sres" hidden aria-live="polite"></div>
+  <nav id="stree" class="stree" aria-label="Topics"></nav>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+<main id="main">
 
 <!-- ================= COVER ================= -->
 <section class="page cover" id="start">
@@ -226,7 +327,7 @@
   </div>
 </section>
 
-<section class="page">
+<section class="page" id="howto">
   <h2>How to use this handbook</h2>
   <p class="lede">You already know algorithms from Python. The goal is Swift fluency plus fast pattern recognition.</p>
   <ol class="steps">
@@ -2382,15 +2483,7 @@ struct Point: Hashable { let r: Int; let c: Int }
   <h2><span class="num">★</span>Problem Tracker</h2>
   <p class="lede">Every problem in this handbook in one list: the Blind 75 plus extras from Striver's SDE sheet and similar lists. Ticks here and in the chapters stay in sync.</p>
   <div class="chbars" id="chBars"></div>
-  <div class="mydata" id="myData">
-    <b>Your data stays in this browser.</b> Problem and Swift-topic ticks, ★ revisit marks and your notes are saved in this browser's local storage. Nothing is uploaded or sent anywhere, and nobody else who opens this page can see them. Clearing site data, private windows or a different browser start empty, so download a backup now and then.
-    <div class="btns">
-      <button type="button" id="dExport">Download backup</button>
-      <label class="btn">Restore backup<input type="file" id="dImport" accept="application/json,.json" hidden></label>
-      <button type="button" id="dReset" class="danger">Erase my data</button>
-    </div>
-    <div class="msg" id="dMsg" role="status"></div>
-  </div>
+  <p class="sans" style="font-size:15px;color:var(--muted)">Your ticks, ★ marks and notes are saved in this browser only. To back them up or move them to another browser, use <b>⤓ Backup</b> at the top right.</p>
   <div class="filters" id="trackerFilters">
     <input type="search" id="fq" placeholder="Search problems, hints or my notes" aria-label="Search problems">
     <select id="fl" aria-label="List"><option value="">All lists</option><option value="B">Blind 75</option><option value="S">Extras</option></select>
@@ -2442,6 +2535,8 @@ struct Point: Hashable { let r: Int; let c: Int }
 </section>
 
 <footer>Swift DSA handbook · Code examples are written for Swift 5.9+ and LeetCode's Swift environment.</footer>
+</main>
+</div>
 
 <script>
 {
@@ -2870,6 +2965,157 @@ struct Point: Hashable { let r: Int; let c: Int }
     showTheme();
   });
   showTheme();
+
+  // ---------- Backup menu (top right) ----------
+  const bkBtn = document.getElementById('bkBtn'), bkPop = document.getElementById('myData');
+  const setBk = open => { bkPop.hidden = !open; bkBtn.setAttribute('aria-expanded', open); };
+  bkBtn.addEventListener('click', e => { e.stopPropagation(); setBk(bkPop.hidden); });
+  document.addEventListener('click', e => { if (!bkPop.hidden && !e.target.closest('.bk')) setBk(false); });
+  if (!canStore) { bkBtn.classList.add('warn'); bkBtn.textContent = '⚠ Backup'; }
+
+  // ---------- Header height for the sticky sidebar ----------
+  const top = document.querySelector('.top');
+  const setHH = () => document.documentElement.style.setProperty('--hh', top.offsetHeight + 'px');
+  setHH(); new ResizeObserver(setHH).observe(top);
+
+  // ---------- Sidebar: topic tree ----------
+  const side = document.getElementById('side'), scrim = document.getElementById('scrim'), sideBtn = document.getElementById('sideBtn');
+  const setSide = open => { side.classList.toggle('open', open); scrim.hidden = !open; sideBtn.setAttribute('aria-expanded', open); };
+  const narrowQ = matchMedia('(max-width: 1099px)');
+  const sideClose = document.getElementById('sideClose');
+  const updPin = () => {
+    const rail = document.body.classList.contains('side-off') && !narrowQ.matches;
+    sideClose.textContent = narrowQ.matches ? '✕' : rail ? '»' : '«';
+    sideClose.setAttribute('aria-label', narrowQ.matches ? 'Close topics' : rail ? 'Keep sidebar open' : 'Collapse sidebar');
+    sideClose.title = sideClose.getAttribute('aria-label');
+  };
+  narrowQ.addEventListener('change', updPin);
+  const setOff = off => { document.body.classList.toggle('side-off', off); updPin(); if (off) document.activeElement?.blur(); try { off ? localStorage.setItem('swiftdsa.side', 'off') : localStorage.removeItem('swiftdsa.side'); } catch (e) {} };
+  try { if (localStorage.getItem('swiftdsa.side') === 'off') document.body.classList.add('side-off'); } catch (e) {}
+  sideBtn.addEventListener('click', () => { if (narrowQ.matches) setSide(!side.classList.contains('open')); else setOff(false); });
+  sideClose.addEventListener('click', () => { if (narrowQ.matches) setSide(false); else setOff(!document.body.classList.contains('side-off')); });
+  updPin();
+  const railBlur = () => { if (document.body.classList.contains('side-off') && !narrowQ.matches) document.activeElement?.blur(); };
+  document.getElementById('bkClose').addEventListener('click', () => { setBk(false); bkBtn.focus(); });
+  scrim.addEventListener('click', () => setSide(false));
+  const narrow = matchMedia('(max-width: 1099px)');
+
+  const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
+  const secs = [...document.querySelectorAll('main section.page[id]')];
+  const label = sec => {
+    if (sec.id === 'start') return ['⌂', 'Start'];
+    if (sec.id === 'howto') return ['?', 'How to use this handbook'];
+    const ICON = { cheat: '⚡', kit: '⧉', tracker: '✓', plan: '▦' };
+    const h = sec.querySelector('h2'); const n = h.querySelector('.num');
+    return [ICON[sec.id] || (n ? n.textContent : ''), [...h.childNodes].filter(x => x !== n).map(x => x.textContent).join('').trim()];
+  };
+  const tree = document.getElementById('stree');
+  const QUICK = ['cheat', 'kit', 'tracker', 'plan'];
+  const ordered = [...QUICK.map(id => secs.find(x => x.id === id)).filter(Boolean), null, ...secs.filter(x => !QUICK.includes(x.id))];
+  tree.innerHTML = '<ul>' + ordered.map(sec => {
+    if (!sec) return '<li class="sep" role="separator"></li>';
+    const [n, t] = label(sec);
+    const subs = [...sec.querySelectorAll('h3')].map(h => { if (!h.id) h.id = sec.id + '-' + slug(h.textContent); return `<li><a href="#${h.id}">${esc(h.textContent)}</a></li>`; });
+    const hasP = P.some(p => p[3] === sec.id);
+    return `<li data-sec="${sec.id}"><div class="trow"><button type="button" class="tog${subs.length ? '' : ' none'}" aria-expanded="false" aria-label="Subtopics of ${esc(t)}">▶</button><a href="#${sec.id}" title="${esc(t)}" aria-label="${esc(t)}"><span class="tn">${esc(n)}</span><span>${esc(t)}</span>${hasP ? '<span class="tc"></span>' : ''}</a></div>${subs.length ? `<ul class="sub" hidden>${subs.join('')}</ul>` : ''}</li>`;
+  }).join('') + '</ul>';
+  const expand = (li, open) => { const s = li.querySelector('.sub'), b = li.querySelector('.tog'); if (!s) return; s.hidden = !open; b.setAttribute('aria-expanded', open); };
+  tree.addEventListener('click', e => {
+    const b = e.target.closest('.tog');
+    if (b) { const li = b.closest('li'); expand(li, li.querySelector('.sub').hidden); return; }
+    if (e.target.closest('a')) { if (narrow.matches) setSide(false); else railBlur(); }
+  });
+  const treeCounts = () => tree.querySelectorAll('.tc').forEach(c => {
+    const id = c.closest('li').dataset.sec, ps = P.filter(p => p[3] === id);
+    c.textContent = ps.filter(p => done.has(p[0])).length + '/' + ps.length;
+  });
+  treeCounts();
+  document.addEventListener('change', e => { if (e.target.matches('.pr input')) treeCounts(); });
+  document.getElementById('dImport').addEventListener('change', () => setTimeout(treeCounts, 300));
+  document.getElementById('dReset').addEventListener('click', () => setTimeout(treeCounts, 0));
+
+  // Highlight the section and subtopic in view
+  let curSec = null;
+  const markSec = id => {
+    if (id === curSec) return;
+    curSec = id;
+    tree.querySelectorAll(':scope > ul > li').forEach(li => { const on = li.dataset.sec === id; li.classList.toggle('on', on); expand(li, on); });
+    const li = tree.querySelector(`li[data-sec="${id}"]`);
+    if (li && !narrow.matches) { const r = li.getBoundingClientRect(), tr = tree.getBoundingClientRect(); if (r.top < tr.top || r.top > tr.bottom - 60) tree.scrollTop += r.top - tr.top - 40; }
+  };
+  const heads = [...document.querySelectorAll('main section.page[id], main h3[id]')];
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const y = (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh')) || 58) + 40;
+    let sec = secs[0], h3 = null;
+    for (const el of heads) { if (el.getBoundingClientRect().top > y) break; if (el.tagName === 'SECTION') { sec = el; h3 = null; } else h3 = el; }
+    markSec(sec.id);
+    tree.querySelectorAll('.sub a.on').forEach(a => a.classList.remove('on'));
+    if (h3) tree.querySelector(`.sub a[href="#${CSS.escape(h3.id)}"]`)?.classList.add('on');
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  // ---------- Sidebar: search ----------
+  const IDX = [];
+  const addIdx = (kind, title, text, el, where) => IDX.push({ kind, title, text, el, where, hay: (title + ' ' + text).toLowerCase(), th: title.toLowerCase() });
+  secs.forEach(sec => {
+    const [, t] = label(sec);
+    let intro = '';
+    for (let n = sec.querySelector('h2')?.nextElementSibling; n && n.tagName !== 'H3'; n = n.nextElementSibling) if (!n.matches('.probs')) intro += ' ' + n.textContent;
+    addIdx('Chapter', t, intro, sec, '');
+    sec.querySelectorAll('h3').forEach(h => {
+      let txt = '';
+      for (let n = h.nextElementSibling; n && n.tagName !== 'H3' && !n.matches('.probs'); n = n.nextElementSibling) txt += ' ' + n.textContent;
+      addIdx('Topic', h.textContent, txt, h, t);
+    });
+    sec.querySelectorAll('details.qa').forEach(d => addIdx('Question', d.querySelector('summary').textContent, d.textContent, d, t));
+  });
+  document.querySelectorAll('#cheat tbody tr').forEach(tr => addIdx('Cheat sheet', tr.cells[0].textContent, [...tr.cells].slice(1).map(c => c.textContent).join(' · '), tr, 'Cheat sheet'));
+  document.querySelectorAll('.lt').forEach(r => addIdx('Swift', r.querySelector('b').textContent.replace(/^\d+\.\s*/, ''), r.querySelector('p').textContent, r, 'Learn Swift'));
+  P.forEach(p => addIdx('Problem', p[1], p[5], () => document.querySelector(`.probs .pr[data-id="${CSS.escape(p[0])}"]`), CH[p[3]]));
+
+  const sq = document.getElementById('sq'), sres = document.getElementById('sres');
+  const hiTxt = (t, terms) => { let h = esc(t); for (const w of terms) h = h.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/&/g, '&amp;') + ')', 'gi'), '<mark>$1</mark>'); return h; };
+  const snip = (text, w) => { const t = text.replace(/\s+/g, ' ').trim(), i = t.toLowerCase().indexOf(w); if (i < 0) return t.slice(0, 140); const a = Math.max(0, i - 50); return (a ? '…' : '') + t.slice(a, a + 150); };
+  let hits = [];
+  const runSearch = () => {
+    const q = sq.value.trim().toLowerCase();
+    if (!q) { sres.hidden = true; tree.hidden = false; return; }
+    const terms = q.split(/\s+/).filter(Boolean);
+    hits = IDX.filter(it => terms.every(w => it.hay.includes(w)))
+      .map(it => ({ it, sc: terms.reduce((s, w) => s + (it.th.includes(w) ? 10 : 1), 0) + (it.th.startsWith(terms[0]) ? 5 : 0) + (it.kind === 'Topic' || it.kind === 'Chapter' ? 2 : 0) }))
+      .sort((a, b) => b.sc - a.sc).slice(0, 60).map(x => x.it);
+    tree.hidden = true; sres.hidden = false;
+    sres.innerHTML = `<div class="cnt">${hits.length ? hits.length + (hits.length === 60 ? '+' : '') + ' results' : 'No results. Try fewer or different words.'}</div>` +
+      hits.map((it, i) => `<a href="#" data-i="${i}"${i ? '' : ' class="first"'}><div class="rt"><span class="rk">${esc(it.kind)}</span>${hiTxt(it.title, terms)}</div><div class="rs">${it.where ? esc(it.where) + ' · ' : ''}${hiTxt(snip(it.text, terms[0]), terms)}</div></a>`).join('');
+  };
+  const go = it => {
+    let el = typeof it.el === 'function' ? it.el() : it.el;
+    if (!el) return;
+    for (let d = el.parentElement; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true;
+    if (el.tagName === 'DETAILS') el.open = true;
+    el.scrollIntoView({ block: el.tagName === 'SECTION' ? 'start' : 'center' });
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    if (narrow.matches) setSide(false); else railBlur();
+  };
+  sq.addEventListener('input', runSearch);
+  sq.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && hits[0]) { e.preventDefault(); go(hits[0]); }
+    if (e.key === 'Escape') { sq.value = ''; runSearch(); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); sres.querySelector('a')?.focus(); }
+  });
+  sres.addEventListener('click', e => { const a = e.target.closest('a[data-i]'); if (!a) return; e.preventDefault(); go(hits[+a.dataset.i]); });
+  sres.addEventListener('keydown', e => {
+    const a = e.target.closest('a'); if (!a) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); a.nextElementSibling?.focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); (a.previousElementSibling?.matches('a') ? a.previousElementSibling : sq).focus(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && !e.target.closest('input, textarea, select')) { e.preventDefault(); if (narrow.matches) setSide(true); sq.focus(); }
+    if (e.key === 'Escape') { setBk(false); if (narrow.matches) setSide(false); }
+  });
 
   // ---------- Print: hide inside embedded viewers, open hints when printing ----------
   const pb = document.getElementById('printBtn');
