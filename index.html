@@ -112,6 +112,19 @@
   .chip.E { color: var(--e); } .chip.M { color: var(--m); } .chip.H { color: var(--h); }
   .chip.B { background: var(--accent); color: #fff; }
   .chip.P { color: var(--muted); }
+  .star { font: 18px/1 var(--sans); background: none; border: 0; color: var(--muted); cursor: pointer; min-width: 32px; min-height: 32px; padding: 0; }
+  .star[aria-pressed=true] { color: var(--accent); }
+  .pr .extras { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .pr .extras details { flex: 1 1 100%; }
+  .pr .mynote summary.has::after { content: " ●"; color: var(--accent); }
+  .pr textarea { display: block; width: 100%; box-sizing: border-box; min-height: 84px; margin-top: 6px; font: 15px/1.45 var(--sans); padding: 8px 10px; border: 1px solid var(--rule); border-radius: 7px; background: var(--paper); color: var(--ink); resize: vertical; }
+  .pr .when { font: 12.5px var(--sans); color: var(--muted); }
+  .mydata { border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; margin: 18px 0; font-family: var(--sans); font-size: 15px; }
+  .mydata .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .mydata button, .mydata label.btn { font: 600 14px var(--sans); border: 1px solid var(--rule); background: var(--soft); color: var(--ink); border-radius: 7px; padding: 9px 14px; min-height: 40px; cursor: pointer; display: inline-flex; align-items: center; }
+  .mydata button.danger { color: var(--h); }
+  .mydata .msg { color: var(--muted); margin-top: 8px; min-height: 1.2em; }
+  .mydata.nostore { border-color: var(--accent); background: var(--accent-soft); }
   .filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; align-items: center; }
   .filters input[type=search], .filters select { font-size: 16px; padding: 9px 11px; border: 1px solid var(--rule); border-radius: 7px; background: var(--paper); color: var(--ink); min-height: 44px; }
   .filters input[type=search] { flex: 1 1 200px; }
@@ -145,7 +158,8 @@
     .top, .filters, .copy, #trackerTable, footer { display: none !important; }
     a { color: inherit; text-decoration: none; }
     pre { white-space: pre-wrap; font-size: 8.8pt; }
-    .pr input { display: none; }
+    .pr input, .star, .mydata, .pr .mynote:not(.filled) { display: none !important; }
+    .pr .mynote textarea { border: 0; padding: 0; min-height: 0; resize: none; }
     .pr { grid-template-columns: minmax(0, 1fr) auto; }
     .pr details { grid-column: 1 / 3; }
   }
@@ -2201,12 +2215,23 @@ struct Point: Hashable { let r: Int; let c: Int }
   <h2><span class="num">★</span>Problem Tracker</h2>
   <p class="lede">Every problem in this handbook in one list: the Blind 75 plus extras from Striver's SDE sheet and similar lists. Ticks here and in the chapters stay in sync.</p>
   <div class="chbars" id="chBars"></div>
+  <div class="mydata" id="myData">
+    <b>Your data stays in this browser.</b> Ticks, ★ revisit marks and your notes are saved in this browser's local storage. Nothing is uploaded or sent anywhere, and nobody else who opens this page can see them. Clearing site data, private windows or a different browser start empty, so download a backup now and then.
+    <div class="btns">
+      <button type="button" id="dExport">Download backup</button>
+      <label class="btn">Restore backup<input type="file" id="dImport" accept="application/json,.json" hidden></label>
+      <button type="button" id="dReset" class="danger">Erase my data</button>
+    </div>
+    <div class="msg" id="dMsg" role="status"></div>
+  </div>
   <div class="filters" id="trackerFilters">
-    <input type="search" id="fq" placeholder="Search problems or hints" aria-label="Search problems">
+    <input type="search" id="fq" placeholder="Search problems, hints or my notes" aria-label="Search problems">
     <select id="fl" aria-label="List"><option value="">All lists</option><option value="B">Blind 75</option><option value="S">Extras</option></select>
     <select id="fc" aria-label="Topic"><option value="">All topics</option></select>
     <select id="fd" aria-label="Difficulty"><option value="">Any difficulty</option><option value="E">Easy</option><option value="M">Medium</option><option value="H">Hard</option></select>
     <label><input type="checkbox" id="fu"> Unsolved only</label>
+    <label><input type="checkbox" id="fs"> ★ Revisit only</label>
+    <label><input type="checkbox" id="fn"> With my notes</label>
   </div>
   <div id="trackerTable"></div>
   <p class="sans" style="font-size:14px;color:var(--muted)">"Premium" problems need LeetCode Premium; free versions exist on NeetCode and LintCode.</p>
@@ -2451,12 +2476,27 @@ struct Point: Hashable { let r: Int; let c: Int }
   ];
   const CH = { c1:'Swift for DSA', c3:'Arrays & strings', c4:'Hashing', c5:'Stacks & queues', c6:'Linked lists', c7:'Sorting', c8:'Binary search', c9:'Trees', c10:'Heaps', c11:'Graphs', c12:'Backtracking', c13:'Dynamic programming', c14:'Greedy & intervals', c15:'Tries', c16:'Bits' };
   const DN = { E: 'Easy', M: 'Medium', H: 'Hard' };
-  const KEY = 'swiftdsa.done.v1';
+  const KEY = 'swiftdsa.v2', OLD = 'swiftdsa.done.v1';
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  let done = new Set();
-  try { done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) {}
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch (e) {} };
+  const SLUGS = new Set(P.map(p => p[0]));
+  let done = new Set(), star = new Set(), notes = {}, when = {}, canStore = true;
+  const load = o => {
+    const ok = a => Array.isArray(a) ? a.filter(x => SLUGS.has(x)) : [];
+    done = new Set(ok(o.done)); star = new Set(ok(o.star));
+    notes = {}; when = {};
+    for (const [k, v] of Object.entries(o.notes || {})) if (SLUGS.has(k) && typeof v === 'string' && v.trim()) notes[k] = v.slice(0, 20000);
+    for (const [k, v] of Object.entries(o.when || {})) if (SLUGS.has(k) && typeof v === 'string') when[k] = v.slice(0, 10);
+  };
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) load(JSON.parse(raw));
+    else { const old = localStorage.getItem(OLD); if (old) load({ done: JSON.parse(old) }); }
+    localStorage.setItem('swiftdsa.probe', '1'); localStorage.removeItem('swiftdsa.probe');
+  } catch (e) { canStore = false; }
+  const dump = () => ({ app: 'swift-dsa-handbook', v: 2, saved: new Date().toISOString(), done: [...done], star: [...star], notes, when });
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(dump())); localStorage.removeItem(OLD); } catch (e) { canStore = false; } };
+  const today = () => new Date().toISOString().slice(0, 10);
 
   const row = p => {
     const [slug, title, d, , list, hint, prem] = p;
@@ -2464,8 +2504,12 @@ struct Point: Hashable { let r: Int; let c: Int }
     return `<div class="pr${on ? ' done' : ''}" data-id="${esc(slug)}">
       <input type="checkbox" data-id="${esc(slug)}" aria-label="Solved: ${esc(title)}"${on ? ' checked' : ''}>
       <a href="https://leetcode.com/problems/${esc(slug)}/" target="_blank" rel="noopener">${esc(title)}</a>
-      <span class="chips">${list === 'B' ? '<span class="chip B">Blind 75</span>' : '<span class="chip">Extra</span>'}<span class="chip ${d}">${DN[d]}</span>${prem ? '<span class="chip P">Premium</span>' : ''}</span>
-      <details><summary>Hint</summary>${esc(hint)}</details>
+      <span class="chips"><button type="button" class="star" data-id="${esc(slug)}" aria-pressed="${star.has(slug)}" aria-label="Mark to revisit: ${esc(title)}" title="Mark to revisit">${star.has(slug) ? '★' : '☆'}</button>${list === 'B' ? '<span class="chip B">Blind 75</span>' : '<span class="chip">Extra</span>'}<span class="chip ${d}">${DN[d]}</span>${prem ? '<span class="chip P">Premium</span>' : ''}</span>
+      <div class="extras">
+        <details><summary>Hint</summary>${esc(hint)}</details>
+        <details class="mynote${notes[slug] ? ' filled' : ''}"><summary${notes[slug] ? ' class="has"' : ''}>My notes</summary><textarea data-id="${esc(slug)}" aria-label="My notes: ${esc(title)}" placeholder="Your approach, the trick you missed, complexity, mistakes to avoid…">${esc(notes[slug] || '')}</textarea></details>
+        ${on && when[slug] ? `<span class="when">Solved ${esc(when[slug])}</span>` : ''}
+      </div>
     </div>`;
   };
 
@@ -2486,9 +2530,10 @@ struct Point: Hashable { let r: Int; let c: Int }
   const renderTracker = () => {
     const q = document.getElementById('fq').value.trim().toLowerCase();
     const l = document.getElementById('fl').value, c = fc.value, d = document.getElementById('fd').value;
-    const u = document.getElementById('fu').checked;
+    const u = document.getElementById('fu').checked, fs = document.getElementById('fs').checked, fn = document.getElementById('fn').checked;
     const list = P.filter(p => (!l || p[4] === l) && (!c || p[3] === c) && (!d || p[2] === d) && (!u || !done.has(p[0]))
-      && (!q || (p[1] + ' ' + p[5]).toLowerCase().includes(q)));
+      && (!fs || star.has(p[0])) && (!fn || notes[p[0]])
+      && (!q || (p[1] + ' ' + p[5] + ' ' + (notes[p[0]] || '')).toLowerCase().includes(q)));
     const groups = Object.keys(CH).map(k => [k, list.filter(p => p[3] === k)]).filter(g => g[1].length);
     document.getElementById('trackerTable').innerHTML = groups.length
       ? groups.map(([k, ps]) => `<h4 style="margin-top:22px"><a href="#${k}" style="color:var(--ink)">${esc(CH[k])}</a></h4>` + ps.map(row).join('')).join('')
@@ -2516,11 +2561,13 @@ struct Point: Hashable { let r: Int; let c: Int }
     const t = e.target;
     if (t.matches('.pr input[type=checkbox]')) {
       const id = t.dataset.id;
-      if (t.checked) done.add(id); else done.delete(id);
+      if (t.checked) { done.add(id); when[id] = today(); } else { done.delete(id); delete when[id]; }
       save();
       document.querySelectorAll(`.pr[data-id="${CSS.escape(id)}"]`).forEach(r => {
         r.classList.toggle('done', t.checked);
         r.querySelector('input').checked = t.checked;
+        r.querySelector('.when')?.remove();
+        if (t.checked) r.querySelector('.extras').insertAdjacentHTML('beforeend', `<span class="when">Solved ${esc(when[id])}</span>`);
       });
       document.querySelectorAll('.probs[data-ch]').forEach(box => {
         const ps = P.filter(p => p[3] === box.dataset.ch);
@@ -2532,6 +2579,69 @@ struct Point: Hashable { let r: Int; let c: Int }
     } else if (t.closest('#trackerFilters')) renderTracker();
   });
   document.getElementById('fq').addEventListener('input', renderTracker);
+
+  // ---------- Revisit stars ----------
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.star');
+    if (!b) return;
+    const id = b.dataset.id, on = !star.has(id);
+    if (on) star.add(id); else star.delete(id);
+    save();
+    document.querySelectorAll(`.star[data-id="${CSS.escape(id)}"]`).forEach(x => { x.setAttribute('aria-pressed', on); x.textContent = on ? '★' : '☆'; });
+    if (document.getElementById('fs').checked) renderTracker();
+  });
+
+  // ---------- My notes (saved as you type, mirrored to the other copy of the row) ----------
+  let noteTimer;
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (!t.matches('.pr textarea')) return;
+    const id = t.dataset.id, v = t.value;
+    if (v.trim()) notes[id] = v; else delete notes[id];
+    document.querySelectorAll(`.pr textarea[data-id="${CSS.escape(id)}"]`).forEach(x => {
+      if (x !== t) x.value = v;
+      x.closest('.mynote').classList.toggle('filled', !!notes[id]);
+      x.previousElementSibling.classList.toggle('has', !!notes[id]);
+    });
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(() => { noteTimer = 0; save(); }, 300);
+  });
+  addEventListener('pagehide', () => { if (noteTimer) { clearTimeout(noteTimer); noteTimer = 0; save(); } });
+
+  // ---------- Backup / restore / erase ----------
+  const msg = document.getElementById('dMsg');
+  const say = s => { msg.textContent = s; };
+  if (!canStore) {
+    document.getElementById('myData').classList.add('nostore');
+    say('This browser is blocking local storage here (for example inside an embedded viewer or with storage disabled), so changes will be lost when you close the page. Open the page directly, or use Download backup before leaving.');
+  }
+  document.getElementById('dExport').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(dump(), null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `swift-dsa-progress-${today()}.json`;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    say(`Backup downloaded: ${done.size} solved, ${star.size} marked to revisit, ${Object.keys(notes).length} notes.`);
+  });
+  document.getElementById('dImport').addEventListener('change', async e => {
+    const f = e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    try {
+      const o = JSON.parse(await f.text());
+      if (!o || o.app !== 'swift-dsa-handbook') throw new Error('not a backup from this handbook');
+      if (!confirm('Replace the progress and notes in this browser with this backup?')) return;
+      load(o); save(); renderAll();
+      say(`Restored: ${done.size} solved, ${star.size} marked to revisit, ${Object.keys(notes).length} notes.`);
+    } catch (err) { say('Could not restore that file: ' + err.message + '.'); }
+  });
+  document.getElementById('dReset').addEventListener('click', () => {
+    if (!confirm('Erase all ticks, revisit marks and notes from this browser? This cannot be undone unless you have a backup.')) return;
+    done = new Set(); star = new Set(); notes = {}; when = {};
+    save(); renderAll();
+    say('Erased. This browser now has no saved progress.');
+  });
 
   // ---------- Swift Algorithm Club links ----------
   const SAC = 'https://github.com/kodecocodes/swift-algorithm-club/';
