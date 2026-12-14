@@ -119,6 +119,14 @@
   .pr .mynote summary.has::after { content: " ●"; color: var(--accent); }
   .pr textarea { display: block; width: 100%; box-sizing: border-box; min-height: 84px; margin-top: 6px; font: 15px/1.45 var(--sans); padding: 8px 10px; border: 1px solid var(--rule); border-radius: 7px; background: var(--paper); color: var(--ink); resize: vertical; }
   .pr .when { font: 12.5px var(--sans); color: var(--muted); }
+  .ltlist { margin-top: 8px; }
+  .lt { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .lt input { width: 20px; height: 20px; margin: 4px 0 0; accent-color: var(--accent); cursor: pointer; }
+  .lt-h { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-family: var(--sans); font-size: 16.5px; }
+  .lt p { margin: 4px 0 0; font-size: 16px; }
+  .lt .lt-l { font: 14.5px var(--sans); }
+  .lt.done .lt-h b { color: var(--muted); text-decoration: line-through; }
+  #themeBtn { font: 600 14px var(--sans); background: var(--soft); color: var(--ink); border: 1px solid var(--rule); padding: 8px 12px; border-radius: 6px; cursor: pointer; min-height: 40px; }
   .mydata { border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; margin: 18px 0; font-family: var(--sans); font-size: 15px; }
   .mydata .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .mydata button, .mydata label.btn { font: 600 14px var(--sans); border: 1px solid var(--rule); background: var(--soft); color: var(--ink); border-radius: 7px; padding: 9px 14px; min-height: 40px; cursor: pointer; display: inline-flex; align-items: center; }
@@ -153,18 +161,20 @@
     .chbar { grid-template-columns: minmax(0, 8em) minmax(0, 1fr) 4em; }
   }
   @media print {
+    :root { color-scheme: light !important; }
     body { background: #fff; color: #000; font-size: 11pt; }
     .page { margin: 0; padding: 0; box-shadow: none; max-width: none; }
     .top, .filters, .copy, #trackerTable, footer { display: none !important; }
     a { color: inherit; text-decoration: none; }
     pre { white-space: pre-wrap; font-size: 8.8pt; }
-    .pr input, .star, .mydata, .pr .mynote:not(.filled) { display: none !important; }
+    .pr input, .lt input, .star, .mydata, .pr .mynote:not(.filled) { display: none !important; }
     .pr .mynote textarea { border: 0; padding: 0; min-height: 0; resize: none; }
     .pr { grid-template-columns: minmax(0, 1fr) auto; }
     .pr details { grid-column: 1 / 3; }
   }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
+<script>try{const t=localStorage.getItem('swiftdsa.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -173,10 +183,11 @@
   <div class="bar">
     <a class="brand" href="#start"><b>Swift</b> DSA handbook</a>
     <span class="prog" id="navProg">Blind 75: <strong>0</strong>/75 · Extras: <strong>0</strong></span>
+    <button id="themeBtn" type="button" aria-label="Colour theme: auto">◐ Auto</button>
     <button id="printBtn" type="button">Save as PDF</button>
   </div>
   <nav class="scroll" aria-label="Sections">
-    <a href="#start">Start</a><a href="#c1">Swift</a><a href="#c2">Big-O</a><a href="#c3">Arrays</a><a href="#c4">Hashing</a><a href="#c5">Stacks</a><a href="#c6">Lists</a><a href="#c7">Sorting</a><a href="#c8">Bin. search</a><a href="#c9">Trees</a><a href="#c10">Heaps</a><a href="#c11">Graphs</a><a href="#c12">Backtracking</a><a href="#c13">DP</a><a href="#c14">Greedy</a><a href="#c15">Tries</a><a href="#c16">Bits</a><a href="#cheat">Cheat sheet</a><a href="#kit">Paste kit</a><a href="#tracker">Problems</a><a href="#plan">Plan</a>
+    <a href="#start">Start</a><a href="#swift">Learn Swift</a><a href="#c1">Swift DSA</a><a href="#c2">Big-O</a><a href="#c3">Arrays</a><a href="#c4">Hashing</a><a href="#c5">Stacks</a><a href="#c6">Lists</a><a href="#c7">Sorting</a><a href="#c8">Bin. search</a><a href="#c9">Trees</a><a href="#c10">Heaps</a><a href="#c11">Graphs</a><a href="#c12">Backtracking</a><a href="#c13">DP</a><a href="#c14">Greedy</a><a href="#c15">Tries</a><a href="#c16">Bits</a><a href="#cheat">Cheat sheet</a><a href="#kit">Paste kit</a><a href="#tracker">Problems</a><a href="#plan">Plan</a>
   </nav>
 </header>
 
@@ -229,6 +240,7 @@
   <div class="toc">
     <h3>Contents</h3>
     <ol>
+      <li><span class="n">S</span><a href="#swift">Learn Swift: topic by topic, with Apple docs</a></li>
       <li><span class="n">1</span><a href="#c1">Swift for DSA: the essentials</a></li>
       <li><span class="n">2</span><a href="#c2">Big-O and reading constraints</a></li>
       <li><span class="n">3</span><a href="#c3">Arrays, strings &amp; matrices</a></li>
@@ -251,6 +263,161 @@
       <li><span class="n">★</span><a href="#plan">The 10-week plan &amp; resources</a></li>
     </ol>
   </div>
+</section>
+
+<!-- ================= LEARN SWIFT ================= -->
+<section class="page chapter" id="swift">
+  <h2><span class="num">S</span>Learn Swift: topic by topic</h2>
+  <p class="lede">The language topics behind every template in this book, in reading order. Each links to Apple's official documentation: The Swift Programming Language book and the Swift standard library reference.</p>
+  <div class="box tip"><b>How to use this list.</b> Do the "Core for DSA" topics before chapter 3. Read each page, type its examples into an Xcode playground or swiftfiddle.com, then tick it off. "Useful" topics pay off when you reach heaps, graphs and design problems. "Later" ones are for app work. Ticks save in this browser, with the rest of your progress.</div>
+  <p class="sans" style="font-size:15px">Learned: <strong id="ltCount">0</strong>/24</p>
+  <div class="ltlist">
+    <div class="lt" data-id="tour">
+      <input type="checkbox" data-id="tour" aria-label="Learned: A Swift Tour">
+      <div><div class="lt-h"><b>1. A Swift Tour</b><span class="chip B">Core for DSA</span></div>
+      <p>Read once, fast: the whole language on one page. Type the examples into a playground.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/guidedtour/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a></p></div>
+    </div>
+    <div class="lt" data-id="basics">
+      <input type="checkbox" data-id="basics" aria-label="Learned: The Basics">
+      <div><div class="lt-h"><b>2. The Basics</b><span class="chip B">Core for DSA</span></div>
+      <p><code>let</code> vs <code>var</code>, type inference, <code>Int</code> overflow traps, tuples for returning pairs, and optionals: <code>if let</code>, <code>guard let</code>, <code>??</code>, and when <code>!</code> is safe.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a> · API: <a href="https://developer.apple.com/documentation/swift/int" target="_blank" rel="noopener">Int</a> · <a href="https://developer.apple.com/documentation/swift/optional" target="_blank" rel="noopener">Optional</a></p></div>
+    </div>
+    <div class="lt" data-id="ops">
+      <input type="checkbox" data-id="ops" aria-label="Learned: Basic Operators">
+      <div><div class="lt-h"><b>3. Basic Operators</b><span class="chip B">Core for DSA</span></div>
+      <p><code>a..&lt;b</code> vs <code>a...b</code>, one-sided ranges like <code>arr[i...]</code>, <code>??</code>, <code>%</code> on negatives, and <code>&amp;+</code> overflow operators for hashing.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/basicoperators/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a> · API: <a href="https://developer.apple.com/documentation/swift/range" target="_blank" rel="noopener">Range</a> · <a href="https://developer.apple.com/documentation/swift/closedrange" target="_blank" rel="noopener">ClosedRange</a></p></div>
+    </div>
+    <div class="lt" data-id="strings">
+      <input type="checkbox" data-id="strings" aria-label="Learned: Strings and Characters">
+      <div><div class="lt-h"><b>4. Strings and Characters</b><span class="chip B">Core for DSA</span></div>
+      <p>Why <code>s[i]</code> doesn't compile, <code>Array(s)</code> for O(1) indexing, <code>Character</code> properties like <code>isLetter</code> and <code>asciiValue</code>, and why <code>Substring</code> shares memory.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/stringsandcharacters/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a> · API: <a href="https://developer.apple.com/documentation/swift/string" target="_blank" rel="noopener">String</a> · <a href="https://developer.apple.com/documentation/swift/character" target="_blank" rel="noopener">Character</a> · <a href="https://developer.apple.com/documentation/swift/substring" target="_blank" rel="noopener">Substring</a></p></div>
+    </div>
+    <div class="lt" data-id="coll">
+      <input type="checkbox" data-id="coll" aria-label="Learned: Collection Types">
+      <div><div class="lt-h"><b>5. Collection Types</b><span class="chip B">Core for DSA</span></div>
+      <p>Array, Dictionary and Set: creation, <code>dict[k, default: 0]</code>, set algebra, and value semantics with copy-on-write.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/collectiontypes/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a> · API: <a href="https://developer.apple.com/documentation/swift/array" target="_blank" rel="noopener">Array</a> · <a href="https://developer.apple.com/documentation/swift/dictionary" target="_blank" rel="noopener">Dictionary</a> · <a href="https://developer.apple.com/documentation/swift/set" target="_blank" rel="noopener">Set</a></p></div>
+    </div>
+    <div class="lt" data-id="flow">
+      <input type="checkbox" data-id="flow" aria-label="Learned: Control Flow">
+      <div><div class="lt-h"><b>6. Control Flow</b><span class="chip B">Core for DSA</span></div>
+      <p><code>for-in</code> over ranges and <code>stride</code>, <code>while</code>, <code>repeat-while</code>, <code>switch</code> with tuples and ranges, <code>guard</code>, and labeled <code>break outer</code> for nested loops.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/controlflow/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a> · API: <a href="https://developer.apple.com/documentation/swift/stride(from:to:by:)" target="_blank" rel="noopener">stride(from:to:by:)</a></p></div>
+    </div>
+    <div class="lt" data-id="funcs">
+      <input type="checkbox" data-id="funcs" aria-label="Learned: Functions">
+      <div><div class="lt-h"><b>7. Functions</b><span class="chip B">Core for DSA</span></div>
+      <p>Argument labels and <code>_</code>, default values, <code>inout</code> with <code>&amp;</code>, nested functions for DFS helpers, and returning tuples.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/functions/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a></p></div>
+    </div>
+    <div class="lt" data-id="closures">
+      <input type="checkbox" data-id="closures" aria-label="Learned: Closures">
+      <div><div class="lt-h"><b>8. Closures</b><span class="chip B">Core for DSA</span></div>
+      <p><code>sort(by:)</code>, trailing closures, <code>$0</code>, <code>map</code>/<code>filter</code>/<code>reduce</code>, and capturing outer variables in recursive helpers.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/closures/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a> · API: <a href="https://developer.apple.com/documentation/swift/sequence" target="_blank" rel="noopener">Sequence</a></p></div>
+    </div>
+    <div class="lt" data-id="structs">
+      <input type="checkbox" data-id="structs" aria-label="Learned: Structures and Classes">
+      <div><div class="lt-h"><b>9. Structures and Classes</b><span class="chip B">Core for DSA</span></div>
+      <p>Value vs reference types: why <code>ListNode</code> and <code>TreeNode</code> are classes, and <code>===</code> for identity.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/classesandstructures/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a></p></div>
+    </div>
+    <div class="lt" data-id="optchain">
+      <input type="checkbox" data-id="optchain" aria-label="Learned: Optional Chaining">
+      <div><div class="lt-h"><b>10. Optional Chaining</b><span class="chip B">Core for DSA</span></div>
+      <p><code>node?.next?.val</code>, <code>while let</code> loops over linked lists, and combining with <code>??</code>.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/optionalchaining/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a></p></div>
+    </div>
+    <div class="lt" data-id="enums">
+      <input type="checkbox" data-id="enums" aria-label="Learned: Enumerations">
+      <div><div class="lt-h"><b>11. Enumerations</b><span class="chip M">Useful</span></div>
+      <p>Cases with associated values, <code>switch</code> exhaustiveness, and <code>indirect enum</code> for recursive data.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/enumerations/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a></p></div>
+    </div>
+    <div class="lt" data-id="props">
+      <input type="checkbox" data-id="props" aria-label="Learned: Properties">
+      <div><div class="lt-h"><b>12. Properties</b><span class="chip M">Useful</span></div>
+      <p>Stored, computed and <code>lazy</code> properties, and <code>private(set)</code> for data-structure classes.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/properties/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a></p></div>
+    </div>
+    <div class="lt" data-id="methods">
+      <input type="checkbox" data-id="methods" aria-label="Learned: Methods">
+      <div><div class="lt-h"><b>13. Methods</b><span class="chip M">Useful</span></div>
+      <p><code>mutating</code> methods on structs, as in <code>Heap.push</code> and <code>Queue.pop</code>.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/methods/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a></p></div>
+    </div>
+    <div class="lt" data-id="subs">
+      <input type="checkbox" data-id="subs" aria-label="Learned: Subscripts">
+      <div><div class="lt-h"><b>14. Subscripts</b><span class="chip M">Useful</span></div>
+      <p>Write your own <code>subscript(r: Int, c: Int)</code> for grid wrappers.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/subscripts/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a></p></div>
+    </div>
+    <div class="lt" data-id="init">
+      <input type="checkbox" data-id="init" aria-label="Learned: Initialization">
+      <div><div class="lt-h"><b>15. Initialization</b><span class="chip M">Useful</span></div>
+      <p>Memberwise initializers, custom <code>init</code>, and default property values.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/initialization/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a></p></div>
+    </div>
+    <div class="lt" data-id="protocols">
+      <input type="checkbox" data-id="protocols" aria-label="Learned: Protocols">
+      <div><div class="lt-h"><b>16. Protocols</b><span class="chip M">Useful</span></div>
+      <p>Conform to <code>Hashable</code> to use your own types as dictionary keys or set elements, and to <code>Comparable</code> for sorting and heaps.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a> · API: <a href="https://developer.apple.com/documentation/swift/comparable" target="_blank" rel="noopener">Comparable</a> · <a href="https://developer.apple.com/documentation/swift/hashable" target="_blank" rel="noopener">Hashable</a> · <a href="https://developer.apple.com/documentation/swift/equatable" target="_blank" rel="noopener">Equatable</a></p></div>
+    </div>
+    <div class="lt" data-id="generics">
+      <input type="checkbox" data-id="generics" aria-label="Learned: Generics">
+      <div><div class="lt-h"><b>17. Generics</b><span class="chip M">Useful</span></div>
+      <p>Generic <code>Heap&lt;T&gt;</code> and <code>Queue&lt;T&gt;</code>, constraints like <code>where T: Comparable</code>, and extending <code>Collection</code>.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/generics/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a> · API: <a href="https://developer.apple.com/documentation/swift/collection" target="_blank" rel="noopener">Collection</a></p></div>
+    </div>
+    <div class="lt" data-id="ext">
+      <input type="checkbox" data-id="ext" aria-label="Learned: Extensions">
+      <div><div class="lt-h"><b>18. Extensions</b><span class="chip M">Useful</span></div>
+      <p>Add helpers to existing types, such as <code>extension Array</code> with a <code>lowerBound</code> method.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/extensions/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a></p></div>
+    </div>
+    <div class="lt" data-id="arc">
+      <input type="checkbox" data-id="arc" aria-label="Learned: Automatic Reference Counting">
+      <div><div class="lt-h"><b>19. Automatic Reference Counting</b><span class="chip M">Useful</span></div>
+      <p>Strong reference cycles and <code>weak</code>, which matter for doubly linked lists, LRU caches and parent pointers.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a></p></div>
+    </div>
+    <div class="lt" data-id="memsafe">
+      <input type="checkbox" data-id="memsafe" aria-label="Learned: Memory Safety">
+      <div><div class="lt-h"><b>20. Memory Safety</b><span class="chip M">Useful</span></div>
+      <p>Exclusive access: why <code>swap(&amp;a[i], &amp;a[j])</code> fails while <code>a.swapAt(i, j)</code> works.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/memorysafety/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a></p></div>
+    </div>
+    <div class="lt" data-id="errors">
+      <input type="checkbox" data-id="errors" aria-label="Learned: Error Handling">
+      <div><div class="lt-h"><b>21. Error Handling</b><span class="chip P">Later</span></div>
+      <p><code>throws</code>, <code>try</code>, <code>do/catch</code>. Rare in LeetCode but common in app code.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/errorhandling/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a></p></div>
+    </div>
+    <div class="lt" data-id="cast">
+      <input type="checkbox" data-id="cast" aria-label="Learned: Type Casting">
+      <div><div class="lt-h"><b>22. Type Casting</b><span class="chip P">Later</span></div>
+      <p><code>as?</code>, <code>as!</code> and <code>is</code>.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/typecasting/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a></p></div>
+    </div>
+    <div class="lt" data-id="access">
+      <input type="checkbox" data-id="access" aria-label="Learned: Access Control">
+      <div><div class="lt-h"><b>23. Access Control</b><span class="chip P">Later</span></div>
+      <p><code>private</code>, <code>fileprivate</code>, <code>internal</code>, <code>public</code>.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/accesscontrol/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a></p></div>
+    </div>
+    <div class="lt" data-id="conc">
+      <input type="checkbox" data-id="conc" aria-label="Learned: Concurrency">
+      <div><div class="lt-h"><b>24. Concurrency</b><span class="chip P">Later</span></div>
+      <p><code>async/await</code>, tasks and actors. Not needed for DSA, but core for iOS work.</p>
+      <p class="lt-l"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/" target="_blank" rel="noopener">Read in The Swift Programming Language ↗</a></p></div>
+    </div>
+  </div>
+  <div class="deeper">More official references: <a href="https://developer.apple.com/documentation/swift/" target="_blank" rel="noopener">Swift standard library</a> · <a href="https://developer.apple.com/swift/" target="_blank" rel="noopener">Swift on developer.apple.com</a> · <a href="https://www.swift.org/documentation/api-design-guidelines/" target="_blank" rel="noopener">API Design Guidelines</a> · <a href="https://developer.apple.com/tutorials/develop-in-swift" target="_blank" rel="noopener">Develop in Swift tutorials</a></div>
 </section>
 
 <!-- ================= 1 ================= -->
@@ -2216,7 +2383,7 @@ struct Point: Hashable { let r: Int; let c: Int }
   <p class="lede">Every problem in this handbook in one list: the Blind 75 plus extras from Striver's SDE sheet and similar lists. Ticks here and in the chapters stay in sync.</p>
   <div class="chbars" id="chBars"></div>
   <div class="mydata" id="myData">
-    <b>Your data stays in this browser.</b> Ticks, ★ revisit marks and your notes are saved in this browser's local storage. Nothing is uploaded or sent anywhere, and nobody else who opens this page can see them. Clearing site data, private windows or a different browser start empty, so download a backup now and then.
+    <b>Your data stays in this browser.</b> Problem and Swift-topic ticks, ★ revisit marks and your notes are saved in this browser's local storage. Nothing is uploaded or sent anywhere, and nobody else who opens this page can see them. Clearing site data, private windows or a different browser start empty, so download a backup now and then.
     <div class="btns">
       <button type="button" id="dExport">Download backup</button>
       <label class="btn">Restore backup<input type="file" id="dImport" accept="application/json,.json" hidden></label>
@@ -2480,10 +2647,12 @@ struct Point: Hashable { let r: Int; let c: Int }
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const SLUGS = new Set(P.map(p => p[0]));
-  let done = new Set(), star = new Set(), notes = {}, when = {}, canStore = true;
+  const LT = new Set([...document.querySelectorAll('.lt')].map(x => x.dataset.id));
+  let done = new Set(), learn = new Set(), star = new Set(), notes = {}, when = {}, canStore = true;
   const load = o => {
     const ok = a => Array.isArray(a) ? a.filter(x => SLUGS.has(x)) : [];
     done = new Set(ok(o.done)); star = new Set(ok(o.star));
+    learn = new Set(Array.isArray(o.learn) ? o.learn.filter(x => LT.has(x)) : []);
     notes = {}; when = {};
     for (const [k, v] of Object.entries(o.notes || {})) if (SLUGS.has(k) && typeof v === 'string' && v.trim()) notes[k] = v.slice(0, 20000);
     for (const [k, v] of Object.entries(o.when || {})) if (SLUGS.has(k) && typeof v === 'string') when[k] = v.slice(0, 10);
@@ -2494,7 +2663,7 @@ struct Point: Hashable { let r: Int; let c: Int }
     else { const old = localStorage.getItem(OLD); if (old) load({ done: JSON.parse(old) }); }
     localStorage.setItem('swiftdsa.probe', '1'); localStorage.removeItem('swiftdsa.probe');
   } catch (e) { canStore = false; }
-  const dump = () => ({ app: 'swift-dsa-handbook', v: 2, saved: new Date().toISOString(), done: [...done], star: [...star], notes, when });
+  const dump = () => ({ app: 'swift-dsa-handbook', v: 2, saved: new Date().toISOString(), done: [...done], star: [...star], notes, when, learn: [...learn] });
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(dump())); localStorage.removeItem(OLD); } catch (e) { canStore = false; } };
   const today = () => new Date().toISOString().slice(0, 10);
 
@@ -2554,12 +2723,19 @@ struct Point: Hashable { let r: Int; let c: Int }
     }).join('');
   };
 
-  const renderAll = () => { renderChapters(); renderTracker(); renderStats(); };
+  const renderLearn = () => {
+    document.querySelectorAll('.lt').forEach(r => { const on = learn.has(r.dataset.id); r.classList.toggle('done', on); r.querySelector('input').checked = on; });
+    document.getElementById('ltCount').textContent = learn.size;
+  };
+  const renderAll = () => { renderChapters(); renderTracker(); renderStats(); renderLearn(); };
   renderAll();
 
   document.addEventListener('change', e => {
     const t = e.target;
-    if (t.matches('.pr input[type=checkbox]')) {
+    if (t.matches('.lt input')) {
+      if (t.checked) learn.add(t.dataset.id); else learn.delete(t.dataset.id);
+      save(); renderLearn();
+    } else if (t.matches('.pr input[type=checkbox]')) {
       const id = t.dataset.id;
       if (t.checked) { done.add(id); when[id] = today(); } else { done.delete(id); delete when[id]; }
       save();
@@ -2622,7 +2798,7 @@ struct Point: Hashable { let r: Int; let c: Int }
     a.download = `swift-dsa-progress-${today()}.json`;
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    say(`Backup downloaded: ${done.size} solved, ${star.size} marked to revisit, ${Object.keys(notes).length} notes.`);
+    say(`Backup downloaded: ${done.size} solved, ${learn.size} Swift topics, ${star.size} marked to revisit, ${Object.keys(notes).length} notes.`);
   });
   document.getElementById('dImport').addEventListener('change', async e => {
     const f = e.target.files[0];
@@ -2633,12 +2809,12 @@ struct Point: Hashable { let r: Int; let c: Int }
       if (!o || o.app !== 'swift-dsa-handbook') throw new Error('not a backup from this handbook');
       if (!confirm('Replace the progress and notes in this browser with this backup?')) return;
       load(o); save(); renderAll();
-      say(`Restored: ${done.size} solved, ${star.size} marked to revisit, ${Object.keys(notes).length} notes.`);
+      say(`Restored: ${done.size} solved, ${learn.size} Swift topics, ${star.size} marked to revisit, ${Object.keys(notes).length} notes.`);
     } catch (err) { say('Could not restore that file: ' + err.message + '.'); }
   });
   document.getElementById('dReset').addEventListener('click', () => {
     if (!confirm('Erase all ticks, revisit marks and notes from this browser? This cannot be undone unless you have a backup.')) return;
-    done = new Set(); star = new Set(); notes = {}; when = {};
+    done = new Set(); learn = new Set(); star = new Set(); notes = {}; when = {};
     save(); renderAll();
     say('Erased. This browser now has no saved progress.');
   });
@@ -2677,6 +2853,23 @@ struct Point: Hashable { let r: Int; let c: Int }
     });
     s.replaceWith(wrap);
   });
+
+  // ---------- Theme toggle: Auto → Light → Dark, remembered in this browser ----------
+  const tb = document.getElementById('themeBtn');
+  const TL = { auto: '◐ Auto', light: '☀ Light', dark: '☾ Dark' };
+  const showTheme = () => {
+    const t = document.documentElement.dataset.theme || 'auto';
+    tb.textContent = TL[t];
+    tb.setAttribute('aria-label', 'Colour theme: ' + t + '. Click to change.');
+  };
+  tb.addEventListener('click', () => {
+    const order = ['auto', 'light', 'dark'];
+    const next = order[(order.indexOf(document.documentElement.dataset.theme || 'auto') + 1) % 3];
+    if (next === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = next;
+    try { if (next === 'auto') localStorage.removeItem('swiftdsa.theme'); else localStorage.setItem('swiftdsa.theme', next); } catch (e) {}
+    showTheme();
+  });
+  showTheme();
 
   // ---------- Print: hide inside embedded viewers, open hints when printing ----------
   const pb = document.getElementById('printBtn');
