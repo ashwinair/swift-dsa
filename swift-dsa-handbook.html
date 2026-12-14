@@ -1,0 +1,2582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swift DSA handbook</title>
+<meta name="claude:search" content="A one-stop handbook for learning data structures and algorithms in Swift, laid out like a printable book. Each chapter has notes, tips, reusable Swift templates, self-check questions and practice problems from the Blind 75 and Striver-style lists, with a progress tracker. It also has a pattern-recognition cheat sheet for picking the right technique from a question's wording and constraints, and a 10-week study plan.">
+<style>
+  @page { size: A4; margin: 16mm 14mm 18mm; }
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#f3f2ef, #111113);
+    --paper: light-dark(#ffffff, #1a1a1e);
+    --ink: light-dark(#1d1d1f, #ececf0);
+    --muted: light-dark(#5f6368, #a6a6b0);
+    --accent: light-dark(#d9531f, #f07a4e);
+    --accent-soft: light-dark(#fdf0ea, #36211a);
+    --rule: light-dark(#e3e3e3, #2d2d34);
+    --soft: light-dark(#faf9f7, #222227);
+    --code-bg: #1e1e2a; --code-ink: #e8e6f0;
+    --tip: light-dark(#eef6ee, #17271a); --tip-ink: light-dark(#2d6a35, #a3dbab);
+    --warn-ink: light-dark(#8a3412, #f5b494);
+    --spot: light-dark(#f1eefb, #221f30); --spot-ink: light-dark(#40327a, #c9befa);
+    --e: light-dark(#2d8a3e, #6fd283); --m: light-dark(#b26b00, #f2b44f); --h: light-dark(#c0392b, #ff7b6b);
+    --sans: -apple-system, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: "SF Mono", Menlo, Consolas, monospace;
+  }
+  :root[data-theme=light] { color-scheme: light; }
+  :root[data-theme=dark] { color-scheme: dark; }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-padding-top: 110px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif; overflow-x: clip; }
+  a { color: var(--accent); }
+  .page { max-width: 210mm; margin: 24px auto; background: var(--paper); padding: clamp(22px, 6vw, 72px) clamp(16px, 6vw, 76px); box-shadow: 0 2px 18px rgba(0,0,0,.08); }
+  h1, h2, h3, h4, .sans, nav, th, button, input, select, .chip, .box b, .lbl { font-family: var(--sans); }
+  h2 { font-size: clamp(28px, 5vw, 38px); line-height: 1.08; margin: 0 0 6px; letter-spacing: -0.4px; }
+  h2 .num { color: var(--accent); margin-right: 12px; }
+  h3 { font-size: 20px; margin: 34px 0 8px; }
+  h4 { font-size: 16px; margin: 20px 0 6px; }
+  .lede { color: var(--muted); font-style: italic; margin: 0 0 20px; border-bottom: 1px solid var(--rule); padding-bottom: 16px; }
+  p { margin: 0 0 13px; }
+  ul, ol { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 5px; }
+  code { font-family: var(--mono); font-size: .84em; background: var(--soft); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
+  .cb { position: relative; margin: 12px 0 18px; break-inside: avoid; }
+  pre { background: var(--code-bg); color: var(--code-ink); padding: 16px 18px; border-radius: 8px; font: 13.5px/1.55 var(--mono); overflow-x: auto; white-space: pre; margin: 0; border-left: 4px solid var(--accent); }
+  pre code { background: none; padding: 0; color: inherit; font-size: inherit; overflow-wrap: normal; }
+  .k { color: #ff8ab4; } .s { color: #ffc27a; } .c { color: #8a8aa3; font-style: italic; } .t { color: #7fd3ff; } .n { color: #c5a3ff; }
+  .copy { position: absolute; top: 8px; right: 8px; font: 600 12px var(--sans); background: #34344a; color: #e8e6f0; border: 0; border-radius: 5px; padding: 6px 10px; cursor: pointer; }
+  .copy:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tw { overflow-x: auto; margin: 10px 0 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; break-inside: avoid; }
+  th, td { border: 1px solid var(--rule); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-size: 14px; }
+  .box { border-radius: 8px; padding: 13px 17px; margin: 16px 0; break-inside: avoid; }
+  .tip { background: var(--tip); color: var(--tip-ink); }
+  .warn { background: var(--accent-soft); color: var(--warn-ink); }
+  .spot { background: var(--spot); color: var(--spot-ink); }
+  .spot ul { margin: 6px 0 0; }
+  .deeper { border-top: 1px dashed var(--rule); margin-top: 26px; padding-top: 14px; font-size: 15.5px; color: var(--muted); }
+  .deeper a { margin-right: 4px; }
+  .chapter { break-before: page; }
+  details.qa { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; margin: 8px 0; }
+  details.qa summary { cursor: pointer; font-family: var(--sans); font-weight: 600; font-size: 15.5px; }
+  details.qa p { margin: 8px 0 0; }
+
+  /* Nav */
+  .top { position: sticky; top: 0; z-index: 9; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
+  .bar { display: flex; align-items: center; gap: 14px; padding: 10px max(16px, 3vw) 4px; flex-wrap: wrap; }
+  .brand { font: 700 17px var(--sans); color: var(--ink); text-decoration: none; }
+  .brand b { color: var(--accent); }
+  .prog { font: 14px var(--sans); color: var(--muted); margin-left: auto; }
+  .prog strong { color: var(--ink); }
+  #printBtn { font: 600 14px var(--sans); background: var(--accent); color: #fff; border: 0; padding: 9px 16px; border-radius: 6px; cursor: pointer; min-height: 40px; }
+  nav.scroll { display: flex; gap: 2px; overflow-x: auto; padding: 4px max(12px, 3vw) 8px; scrollbar-width: thin; }
+  nav.scroll a { flex: none; font-size: 14px; text-decoration: none; color: var(--muted); padding: 6px 10px; border-radius: 6px; }
+  nav.scroll a:hover { background: var(--soft); color: var(--ink); }
+  @media (max-width: 900px) { .top { position: static; } html { scroll-padding-top: 12px; } }
+
+  /* Cover */
+  .cover { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .cover h1 { font-size: clamp(38px, 7vw, 58px); line-height: 1.03; margin: 10px 0 14px; letter-spacing: -1.5px; }
+  .cover .sub { font-size: 19px; color: var(--muted); margin-bottom: 22px; }
+  .cover svg { width: 100%; height: auto; }
+  .kpis { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border-top: 2px solid var(--ink); padding-top: 14px; }
+  .kpi { font-family: var(--sans); padding-right: 12px; }
+  .kpi .v { font-size: 34px; font-weight: 700; line-height: 1.1; }
+  .kpi .v small { font-size: 16px; color: var(--muted); font-weight: 500; }
+  .kpi .l { color: var(--muted); font-size: 14px; }
+  .meter { height: 6px; background: var(--rule); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--accent); width: 0; }
+  @media (max-width: 700px) { .cover { grid-template-columns: 1fr; } .cover svg { max-width: 280px; } }
+
+  .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; counter-reset: st; }
+  .steps li { counter-increment: st; background: var(--soft); border-radius: 8px; padding: 12px 14px; font-size: 15.5px; margin: 0; }
+  .steps li::before { content: counter(st); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 14px var(--sans); margin-right: 8px; }
+  .steps b { font-family: var(--sans); }
+
+  /* Problems */
+  .probs { margin-top: 26px; border-top: 2px solid var(--ink); padding-top: 12px; }
+  .probs h4 { margin: 0 0 8px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .probs h4 span { color: var(--muted); font-weight: 500; }
+  .pr { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 4px 10px; align-items: start; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  .pr input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--accent); cursor: pointer; }
+  .pr a { color: var(--ink); text-decoration: none; font-family: var(--sans); font-size: 15.5px; font-weight: 600; }
+  .pr a:hover { color: var(--accent); }
+  .pr.done a { color: var(--muted); text-decoration: line-through; }
+  .pr details { grid-column: 2 / 4; font-size: 15px; color: var(--muted); }
+  .pr summary { cursor: pointer; font: 13.5px var(--sans); color: var(--muted); width: max-content; }
+  .chips { display: flex; gap: 5px; flex-wrap: wrap; justify-content: end; }
+  .chip { font-size: 12.5px; font-weight: 600; padding: 2px 8px; border-radius: 10px; background: var(--soft); white-space: nowrap; }
+  .chip.E { color: var(--e); } .chip.M { color: var(--m); } .chip.H { color: var(--h); }
+  .chip.B { background: var(--accent); color: #fff; }
+  .chip.P { color: var(--muted); }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; align-items: center; }
+  .filters input[type=search], .filters select { font-size: 16px; padding: 9px 11px; border: 1px solid var(--rule); border-radius: 7px; background: var(--paper); color: var(--ink); min-height: 44px; }
+  .filters input[type=search] { flex: 1 1 200px; }
+  .filters label { font: 15px var(--sans); display: flex; align-items: center; gap: 6px; min-height: 44px; }
+  .chbars { display: grid; gap: 6px; margin: 10px 0 20px; }
+  .chbar { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr) 4.5em; gap: 10px; align-items: center; font: 14px var(--sans); }
+  .chbar a { color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chbar .meter { margin: 0; height: 10px; border-radius: 5px; }
+  .chbar span { color: var(--muted); text-align: right; }
+  .empty { color: var(--muted); font-style: italic; padding: 16px 0; }
+
+  .toc ol { list-style: none; padding: 0; columns: 2 260px; column-gap: 30px; }
+  .toc li { display: flex; gap: 10px; border-bottom: 1px dotted var(--rule); padding: 7px 0; font-family: var(--sans); break-inside: avoid; margin: 0; }
+  .toc a { color: var(--ink); text-decoration: none; flex: 1; }
+  .toc .n { color: var(--accent); font-weight: 700; width: 26px; }
+
+  footer { text-align: center; color: var(--muted); font: 14px var(--sans); padding: 10px 16px 40px; }
+
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    table { font-size: 13px; }
+    .stack thead { display: none; } .stack tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--rule); }
+    .stack td { display: flow-root; border: 0; padding: 3px 0; padding-inline-start: 8em; text-align: start; }
+    .stack td::before { content: attr(data-l); float: inline-start; width: 7.5em; margin-inline-start: -8em; white-space: normal; font: 600 12.5px var(--sans); color: var(--muted); }
+    .stack td:empty { display: none; }
+    .chbar { grid-template-columns: minmax(0, 8em) minmax(0, 1fr) 4em; }
+  }
+  @media print {
+    body { background: #fff; color: #000; font-size: 11pt; }
+    .page { margin: 0; padding: 0; box-shadow: none; max-width: none; }
+    .top, .filters, .copy, #trackerTable, footer { display: none !important; }
+    a { color: inherit; text-decoration: none; }
+    pre { white-space: pre-wrap; font-size: 8.8pt; }
+    .pr input { display: none; }
+    .pr { grid-template-columns: minmax(0, 1fr) auto; }
+    .pr details { grid-column: 1 / 3; }
+  }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#start"><b>Swift</b> DSA handbook</a>
+    <span class="prog" id="navProg">Blind 75: <strong>0</strong>/75 · Extras: <strong>0</strong></span>
+    <button id="printBtn" type="button">Save as PDF</button>
+  </div>
+  <nav class="scroll" aria-label="Sections">
+    <a href="#start">Start</a><a href="#c1">Swift</a><a href="#c2">Big-O</a><a href="#c3">Arrays</a><a href="#c4">Hashing</a><a href="#c5">Stacks</a><a href="#c6">Lists</a><a href="#c7">Sorting</a><a href="#c8">Bin. search</a><a href="#c9">Trees</a><a href="#c10">Heaps</a><a href="#c11">Graphs</a><a href="#c12">Backtracking</a><a href="#c13">DP</a><a href="#c14">Greedy</a><a href="#c15">Tries</a><a href="#c16">Bits</a><a href="#cheat">Cheat sheet</a><a href="#kit">Paste kit</a><a href="#tracker">Problems</a><a href="#plan">Plan</a>
+  </nav>
+</header>
+
+<!-- ================= COVER ================= -->
+<section class="page cover" id="start">
+  <div>
+    <div class="sans" style="color:var(--accent);font-weight:600">A one-stop relearning handbook</div>
+    <h1>Data Structures &amp; Algorithms in Swift</h1>
+    <p class="sub">Notes, Swift templates, pattern cheat sheets and the Blind 75, plus Striver-style extras, with your progress saved as you go.</p>
+    <p class="sans" style="font-size:15px;color:var(--muted)">Tick a problem's box when you solve it. Progress is saved in this browser only.</p>
+  </div>
+  <svg viewBox="0 0 320 260" role="img" aria-label="A binary tree with a highlighted search path">
+    <circle cx="160" cy="130" r="126" fill="var(--accent-soft)"/>
+    <g stroke="var(--rule)" stroke-width="5" stroke-linecap="round">
+      <line x1="160" y1="58" x2="96" y2="122"/><line x1="96" y1="122" x2="62" y2="190"/><line x1="224" y1="122" x2="258" y2="190"/><line x1="224" y1="122" x2="196" y2="190"/>
+    </g>
+    <g stroke="var(--accent)" stroke-width="6" stroke-linecap="round">
+      <line x1="160" y1="58" x2="224" y2="122"/><line x1="96" y1="122" x2="128" y2="190"/><line x1="160" y1="58" x2="96" y2="122"/>
+    </g>
+    <g font-family="-apple-system, Segoe UI, sans-serif" font-weight="700" font-size="17" text-anchor="middle">
+      <circle cx="160" cy="58" r="24" fill="var(--accent)"/><text x="160" y="64" fill="#fff">8</text>
+      <circle cx="96" cy="122" r="22" fill="var(--accent)"/><text x="96" y="128" fill="#fff">3</text>
+      <circle cx="224" cy="122" r="22" fill="var(--paper)" stroke="var(--accent)" stroke-width="4"/><text x="224" y="128" fill="var(--ink)">10</text>
+      <circle cx="62" cy="190" r="20" fill="var(--paper)" stroke="var(--rule)" stroke-width="4"/><text x="62" y="196" fill="var(--ink)">1</text>
+      <circle cx="128" cy="190" r="20" fill="var(--accent)"/><text x="128" y="196" fill="#fff">6</text>
+      <circle cx="196" cy="190" r="20" fill="var(--paper)" stroke="var(--rule)" stroke-width="4"/><text x="196" y="196" fill="var(--ink)">9</text>
+      <circle cx="258" cy="190" r="20" fill="var(--paper)" stroke="var(--rule)" stroke-width="4"/><text x="258" y="196" fill="var(--ink)">14</text>
+    </g>
+    <text x="128" y="236" text-anchor="middle" font-family="-apple-system, Segoe UI, sans-serif" font-size="14" fill="var(--muted)">search(6): 8 → 3 → 6</text>
+  </svg>
+  <div class="kpis">
+    <div class="kpi"><div class="v" id="kB">0<small>/75</small></div><div class="l">Blind 75 solved</div><div class="meter"><i id="mB"></i></div></div>
+    <div class="kpi"><div class="v" id="kS">0<small>/0</small></div><div class="l">Striver-style extras</div><div class="meter"><i id="mS"></i></div></div>
+    <div class="kpi"><div class="v">16<small> chapters</small></div><div class="l">Each with notes, templates and problems</div></div>
+    <div class="kpi"><div class="v">10<small> weeks</small></div><div class="l">About an hour a day</div></div>
+  </div>
+</section>
+
+<section class="page">
+  <h2>How to use this handbook</h2>
+  <p class="lede">You already know algorithms from Python. The goal is Swift fluency plus fast pattern recognition.</p>
+  <ol class="steps">
+    <li><b>Read the chapter.</b> Notes, the "Spot it" box and the Swift template.</li>
+    <li><b>Type the template</b> from memory into a playground or LeetCode. Don't paste it.</li>
+    <li><b>Solve the Blind 75 problems</b> for that chapter, then the extras.</li>
+    <li><b>Stuck after 25 min?</b> Open the hint. Still stuck? Watch only the idea, then write the Swift yourself.</li>
+    <li><b>Check yourself</b> with the chapter's questions and note each problem's pattern and complexity.</li>
+    <li><b>Every weekend</b>, re-solve three old problems cold and skim the cheat sheet.</li>
+  </ol>
+  <div class="toc">
+    <h3>Contents</h3>
+    <ol>
+      <li><span class="n">1</span><a href="#c1">Swift for DSA: the essentials</a></li>
+      <li><span class="n">2</span><a href="#c2">Big-O and reading constraints</a></li>
+      <li><span class="n">3</span><a href="#c3">Arrays, strings &amp; matrices</a></li>
+      <li><span class="n">4</span><a href="#c4">Hashing with Dictionary &amp; Set</a></li>
+      <li><span class="n">5</span><a href="#c5">Stacks, queues &amp; monotonic structures</a></li>
+      <li><span class="n">6</span><a href="#c6">Linked lists</a></li>
+      <li><span class="n">7</span><a href="#c7">Sorting &amp; quickselect</a></li>
+      <li><span class="n">8</span><a href="#c8">Binary search</a></li>
+      <li><span class="n">9</span><a href="#c9">Trees &amp; BSTs</a></li>
+      <li><span class="n">10</span><a href="#c10">Heaps &amp; priority queues</a></li>
+      <li><span class="n">11</span><a href="#c11">Graphs</a></li>
+      <li><span class="n">12</span><a href="#c12">Recursion &amp; backtracking</a></li>
+      <li><span class="n">13</span><a href="#c13">Dynamic programming</a></li>
+      <li><span class="n">14</span><a href="#c14">Greedy &amp; intervals</a></li>
+      <li><span class="n">15</span><a href="#c15">Tries</a></li>
+      <li><span class="n">16</span><a href="#c16">Bit manipulation</a></li>
+      <li><span class="n">★</span><a href="#cheat">Cheat sheet: what to use when</a></li>
+      <li><span class="n">★</span><a href="#kit">Paste kit: reusable Swift structures</a></li>
+      <li><span class="n">★</span><a href="#tracker">Problem tracker</a></li>
+      <li><span class="n">★</span><a href="#plan">The 10-week plan &amp; resources</a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= 1 ================= -->
+<section class="page chapter" id="c1">
+  <h2><span class="num">1</span>Swift for DSA</h2>
+  <p class="lede">You already think in algorithms. This chapter retrains your fingers.</p>
+
+  <h3>The LeetCode shape</h3>
+  <p>LeetCode wraps your code in a <code>class Solution</code>. Helpers can be methods or nested functions. You don't need <code>import Foundation</code> for most problems, but add it if you use <code>sqrt</code>, <code>pow</code> or <code>String(format:)</code>.</p>
+<script type="text/swift">
+class Solution {
+    func twoSum(_ nums: [Int], _ target: Int) -> [Int] {
+        var index = [Int: Int]()                 // value -> position
+        for (i, n) in nums.enumerated() {
+            if let j = index[target - n] { return [j, i] }
+            index[n] = i
+        }
+        return []
+    }
+}
+</script>
+
+  <h3>Collections you'll use daily</h3>
+<script type="text/swift">
+var nums = [3, 1, 4]                                    // [Int]
+var grid = Array(repeating: Array(repeating: 0, count: 5), count: 3)  // 3x5 zeros
+var freq = [Character: Int]()                           // dictionary
+var seen = Set<Int>()                                   // set
+
+nums.append(5); nums.removeLast(); nums.sort()          // in place
+let desc = nums.sorted(by: >)                           // returns a new array
+freq["a", default: 0] += 1                              // like defaultdict(int)
+if let x = nums.first { print(x) }                      // optionals: first, last, max(), min()
+for (i, n) in nums.enumerated() { print(i, n) }
+for i in stride(from: 10, through: 0, by: -2) { }       // range(10, -1, -2)
+for i in (0..<nums.count).reversed() { }
+for (a, b) in zip(nums, nums.dropFirst()) { }           // adjacent pairs
+let total = nums.reduce(0, +)
+let evens = nums.filter { $0 % 2 == 0 }.map { $0 * $0 }
+let best = nums.max()!                                  // force unwrap only when non-empty
+let idx = nums.firstIndex(of: 4)                        // Int?
+nums.swapAt(0, 1)
+</script>
+
+  <h3>Python → Swift translation table</h3>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Python</th><th>Swift</th></tr></thead>
+    <tbody>
+    <tr><td><code>s[i]</code></td><td><code>let c = Array(s)</code>, then <code>c[i]</code>. Swift strings aren't integer-indexable.</td></tr>
+    <tr><td><code>len(a)</code></td><td><code>a.count</code></td></tr>
+    <tr><td><code>a.pop()</code></td><td><code>a.removeLast()</code> (crashes if empty) or <code>a.popLast()</code> (returns an optional)</td></tr>
+    <tr><td><code>a.pop(0)</code>, <code>deque</code></td><td>O(n) in Swift. Use the Queue in Chapter 5.</td></tr>
+    <tr><td><code>x in s</code></td><td><code>s.contains(x)</code>. O(n) on arrays, O(1) on sets.</td></tr>
+    <tr><td><code>ord(c)</code> / <code>chr(97)</code></td><td><code>Int(c.asciiValue!)</code> / <code>Character(UnicodeScalar(97))</code></td></tr>
+    <tr><td><code>defaultdict(list)</code></td><td><code>d[k, default: []].append(x)</code></td></tr>
+    <tr><td><code>Counter(s)</code></td><td><code>s.reduce(into: [:]) { $0[$1, default: 0] += 1 }</code></td></tr>
+    <tr><td><code>''.join(chars)</code></td><td><code>String(chars)</code> for <code>[Character]</code>; <code>words.joined(separator: " ")</code> for <code>[String]</code></td></tr>
+    <tr><td><code>s.split()</code></td><td><code>s.split(separator: " ")</code> returns <code>[Substring]</code>; wrap in <code>String(...)</code> if needed</td></tr>
+    <tr><td><code>int(s)</code> / <code>str(n)</code></td><td><code>Int(s)!</code> (optional) / <code>String(n)</code></td></tr>
+    <tr><td><code>float('inf')</code></td><td><code>Int.max</code>, but <code>Int.max + 1</code> crashes. Prefer a safe sentinel.</td></tr>
+    <tr><td><code>a[::-1]</code> / <code>a[l:r]</code></td><td><code>Array(a.reversed())</code> / <code>Array(a[l..&lt;r])</code></td></tr>
+    <tr><td><code>sorted(a, key=f)</code></td><td><code>a.sorted { f($0) &lt; f($1) }</code></td></tr>
+    <tr><td><code>max(a, key=f)</code></td><td><code>a.max { f($0) &lt; f($1) }</code></td></tr>
+    <tr><td>tuple keys <code>(i, j)</code></td><td>A <code>struct Point: Hashable</code>, or encode as <code>i * cols + j</code>. Tuples can't be keys.</td></tr>
+    <tr><td><code>bisect_left</code></td><td>Write <code>lowerBound</code> (Chapter 8).</td></tr>
+    <tr><td><code>heapq</code></td><td>Not in the standard library. Use the Heap in Chapter 10.</td></tr>
+    <tr><td><code>@lru_cache</code></td><td>A <code>[Key: Value]</code> memo dictionary (Chapter 13).</td></tr>
+    <tr><td><code>a // b</code>, <code>a % b</code></td><td><code>a / b</code>, <code>a % b</code>, but both <b>truncate toward zero</b>: <code>-7 / 2 == -3</code> and <code>-7 % 3 == -1</code>.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Strings: the biggest Swift speed bump</h3>
+  <p>A Swift <code>String</code> is a collection of <code>Character</code>s (grapheme clusters), so you can't write <code>s[i]</code>, and <code>s.count</code> is O(n). Convert once at the top of the function and work on the array.</p>
+<script type="text/swift">
+let s = "leetcode"
+let chars = Array(s)                     // [Character]: general purpose
+let bytes = Array(s.utf8)                // [UInt8]: fastest for ASCII-only input
+
+// 26-letter counts (lowercase input)
+var count = [Int](repeating: 0, count: 26)
+for b in s.utf8 { count[Int(b - 97)] += 1 }    // 97 is "a"
+for c in s { count[Int(c.asciiValue! - 97)] += 1 }   // same, from Characters
+
+// Build results in an array, convert once at the end
+var out = [Character]()
+out.append("x")
+let result = String(out)
+
+let firstThree = String(s.prefix(3))     // "lee"
+let rest = String(s.dropFirst())         // "eetcode"
+let isDigit = Character("7").isNumber    // also isLetter, isUppercase, isWhitespace
+let n = Character("7").wholeNumberValue! // 7
+</script>
+
+  <h3>Value vs reference types</h3>
+  <p>Arrays, dictionaries, strings and structs are <b>values</b>: assigning one copies it (cheaply, via copy-on-write). Classes are <b>references</b>. Use classes for linked-list and tree nodes, and pass arrays <code>inout</code> when a helper must change them.</p>
+<script type="text/swift">
+func fill(_ a: inout [Int]) { a.append(42) }
+var arr = [Int]()
+fill(&arr)          // arr is now [42]
+
+struct Point: Hashable { let r: Int; let c: Int }
+var visited = Set<Point>()
+visited.insert(Point(r: 0, c: 1))
+
+// Parameters are constants. Shadow them to mutate:
+func countDown(_ n: Int) { var n = n; while n > 0 { n -= 1 } }
+</script>
+
+  <div class="box warn"><b>Gotchas that cost interview minutes</b>
+    <ul>
+      <li><code>1...n</code> crashes when <code>n &lt; 1</code>. Prefer <code>0..&lt;n</code> or <code>stride(from:through:by:)</code>, which are safe when empty.</li>
+      <li>Dictionary and Set iteration order is <b>random</b>, unlike Python 3.7+. Sort the keys if order matters.</li>
+      <li>Integer overflow crashes the program. Use <code>&amp;+</code> only when wrap-around is intended.</li>
+      <li><code>removeFirst()</code> and <code>insert(_:at: 0)</code> are O(n).</li>
+      <li>Deep recursion (about 10⁵ levels) can overflow the stack. Switch to an explicit stack for very deep DFS.</li>
+      <li><code>sort()</code> is stable in practice today but not documented as guaranteed. Add a tie-breaker if order matters.</li>
+    </ul>
+  </div>
+  <div class="box tip"><b>Recursion tip:</b> Define helper functions <i>inside</i> your main function. Nested functions can read and change the outer function's local variables, just like closures in Python, so you don't need to thread state through parameters.</div>
+
+  <h3>Check yourself</h3>
+  <details class="qa"><summary>Why is <code>for c in s { ... s.count ... }</code> slow?</summary><p><code>s.count</code> walks the whole string each time, so the loop is O(n²). Compute <code>let n = chars.count</code> once.</p></details>
+  <details class="qa"><summary>What does <code>-7 / 2</code> give in Swift, and in Python?</summary><p>Swift truncates toward zero: <code>-3</code>. Python floors: <code>-4</code>. It matters for midpoints with negatives and for modular arithmetic.</p></details>
+  <details class="qa"><summary>Why must a tree node be a <code>class</code>?</summary><p>A struct can't contain itself (infinite size), and nodes need shared identity: two parents or pointers must refer to the same node.</p></details>
+
+  <div class="deeper" data-sac="Fizz Buzz|Array2D|Ordered Array"><b>Go deeper:</b> Apple's free book at <a href="https://docs.swift.org/swift-book/">docs.swift.org</a> (Collection Types, Structures and Classes, Closures). Swift Algorithm Club: </div>
+  <div class="probs" data-ch="c1"></div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section class="page chapter" id="c2">
+  <h2><span class="num">2</span>Big-O and Reading Constraints</h2>
+  <p class="lede">Big-O describes how cost grows as input grows. Constants and small terms drop out.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Class</th><th>Name</th><th>Typical source</th><th>Max n for ~1s</th></tr></thead>
+    <tbody>
+    <tr><td>O(1)</td><td>constant</td><td>array index, dictionary lookup</td><td>any</td></tr>
+    <tr><td>O(log n)</td><td>logarithmic</td><td>binary search, heap push/pop</td><td>any</td></tr>
+    <tr><td>O(n)</td><td>linear</td><td>a single loop, two pointers</td><td>~10⁸</td></tr>
+    <tr><td>O(n log n)</td><td>linearithmic</td><td>sorting, n heap operations</td><td>~10⁶–10⁷</td></tr>
+    <tr><td>O(n²)</td><td>quadratic</td><td>nested loops, 2D DP</td><td>~10⁴</td></tr>
+    <tr><td>O(n³)</td><td>cubic</td><td>interval DP, Floyd–Warshall</td><td>~500</td></tr>
+    <tr><td>O(2ⁿ)</td><td>exponential</td><td>all subsets</td><td>~20–25</td></tr>
+    <tr><td>O(n!)</td><td>factorial</td><td>all permutations</td><td>~10</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box tip"><b>Read constraints first.</b> They tell you the intended complexity before you've read the story. n ≤ 10⁵ almost always means O(n log n) or better; n ≤ 20 invites backtracking or bitmasks. The full table is in the <a href="#cheat">cheat sheet</a>.</div>
+
+  <h3>Swift-specific costs worth knowing</h3>
+  <ul>
+    <li><code>append</code>, <code>removeLast</code>, <code>popLast</code>: amortized O(1).</li>
+    <li><code>removeFirst</code>, <code>insert(_, at: 0)</code>: <b>O(n)</b>. That's why you need a proper queue.</li>
+    <li><code>s.count</code> on a <code>String</code>: <b>O(n)</b>. Use <code>Array(s)</code> once, then reuse its count.</li>
+    <li><code>contains</code> on an array is O(n); on a set it's O(1) on average.</li>
+    <li><code>Array(a[l..&lt;r])</code> copies, so it's O(r − l). Slicing inside recursion can quietly add a factor of n; pass indices instead.</li>
+    <li>String concatenation in a loop (<code>s += "x"</code>) is amortized O(1) but slow in practice; build a <code>[Character]</code>.</li>
+  </ul>
+
+  <h3>Recurrences you'll meet</h3>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Recurrence</th><th>Result</th><th>Example</th></tr></thead>
+    <tbody>
+    <tr><td>T(n) = T(n/2) + O(1)</td><td>O(log n)</td><td>binary search</td></tr>
+    <tr><td>T(n) = 2T(n/2) + O(n)</td><td>O(n log n)</td><td>merge sort</td></tr>
+    <tr><td>T(n) = 2T(n/2) + O(1)</td><td>O(n)</td><td>tree traversal</td></tr>
+    <tr><td>T(n) = T(n−1) + O(n)</td><td>O(n²)</td><td>selection sort, bad quicksort</td></tr>
+    <tr><td>T(n) = 2T(n−1) + O(1)</td><td>O(2ⁿ)</td><td>naive Fibonacci, subsets</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Space complexity</h3>
+  <p>Count extra memory you allocate, <b>plus the recursion stack</b>. A recursive DFS on a skewed tree uses O(n) stack even if you allocate nothing. Output arrays usually don't count unless the interviewer says so.</p>
+
+  <h3>Check yourself</h3>
+  <details class="qa"><summary>Two separate loops over n, then a sort. Total?</summary><p>O(n) + O(n) + O(n log n) = O(n log n). The largest term wins.</p></details>
+  <details class="qa"><summary>What's "amortized O(1)" for <code>append</code>?</summary><p>Most appends are O(1); occasionally the array doubles its buffer and copies (O(n)). Averaged over many appends, each costs O(1).</p></details>
+  <details class="qa"><summary>Generating all subsets of 20 items — feasible?</summary><p>2²⁰ ≈ 10⁶ subsets, each up to 20 long: about 2×10⁷ steps. Yes.</p></details>
+  <div class="deeper" data-sac="Big-O Notation.markdown|Algorithm Design.markdown|What are Algorithms.markdown"><b>Go deeper:</b> </div>
+</section>
+
+<!-- ================= 3 ================= -->
+<section class="page chapter" id="c3">
+  <h2><span class="num">3</span>Arrays, Strings &amp; Matrices</h2>
+  <p class="lede">Three patterns (two pointers, sliding window, prefix sums) solve a huge share of array problems.</p>
+  <div class="box spot"><b>Spot it:</b>
+    <ul>
+      <li><b>"sorted array" + "pair / triplet that sums to"</b> → two pointers from both ends.</li>
+      <li><b>"longest / shortest contiguous subarray or substring such that…"</b> → sliding window.</li>
+      <li><b>"sum of subarray equals k"</b>, negatives allowed → prefix sum + dictionary.</li>
+      <li><b>"in place", "O(1) extra space"</b> → read/write pointers, or reuse the input as markers.</li>
+      <li><b>"palindrome substring"</b> → expand around each centre.</li>
+    </ul>
+  </div>
+
+  <h3>Two pointers</h3>
+  <p>Move two indices toward each other (or in the same direction) so a nested loop becomes a single pass. It works because the sorted order (or another invariant) tells you which pointer can safely move.</p>
+<script type="text/swift">
+func isPalindrome(_ s: String) -> Bool {
+    let a = Array(s.lowercased().filter { $0.isLetter || $0.isNumber })
+    var l = 0, r = a.count - 1
+    while l < r {
+        if a[l] != a[r] { return false }
+        l += 1; r -= 1
+    }
+    return true
+}
+
+// 3Sum: sort, fix one number, two-pointer the rest, skip duplicates
+func threeSum(_ nums: [Int]) -> [[Int]] {
+    let a = nums.sorted()
+    var res = [[Int]]()
+    for i in 0..<a.count {
+        if i > 0 && a[i] == a[i - 1] { continue }
+        var l = i + 1, r = a.count - 1
+        while l < r {
+            let sum = a[i] + a[l] + a[r]
+            if sum < 0 { l += 1 }
+            else if sum > 0 { r -= 1 }
+            else {
+                res.append([a[i], a[l], a[r]])
+                l += 1
+                while l < r && a[l] == a[l - 1] { l += 1 }
+            }
+        }
+    }
+    return res
+}
+</script>
+
+  <h3>Sliding window</h3>
+  <p>Keep a window <code>[left, right]</code>. Grow it with <code>right</code>; shrink from <code>left</code> while it breaks the rule. Each index enters and leaves once, so it's O(n). The general template:</p>
+<script type="text/swift">
+var left = 0, best = 0
+for right in 0..<a.count {
+    // 1. add a[right] to the window's state
+    while windowIsInvalid {
+        // 2. remove a[left] from the state
+        left += 1
+    }
+    best = max(best, right - left + 1)   // 3. window [left, right] is valid
+}
+</script>
+<script type="text/swift">
+func lengthOfLongestSubstring(_ s: String) -> Int {
+    let chars = Array(s)
+    var lastSeen = [Character: Int]()
+    var left = 0, best = 0
+    for (right, ch) in chars.enumerated() {
+        if let p = lastSeen[ch], p >= left { left = p + 1 }   // jump past the repeat
+        lastSeen[ch] = right
+        best = max(best, right - left + 1)
+    }
+    return best
+}
+
+// Valid while (window length - most frequent count) <= k
+func characterReplacement(_ s: String, _ k: Int) -> Int {
+    let a = Array(s.utf8)
+    var count = [Int](repeating: 0, count: 26)
+    var left = 0, maxFreq = 0, best = 0
+    for right in 0..<a.count {
+        let i = Int(a[right] - 65)                  // 65 is "A"
+        count[i] += 1
+        maxFreq = max(maxFreq, count[i])
+        while (right - left + 1) - maxFreq > k {
+            count[Int(a[left] - 65)] -= 1
+            left += 1
+        }
+        best = max(best, right - left + 1)
+    }
+    return best
+}
+
+// Minimum window: shrink while the window is still valid, record the best
+func minWindow(_ s: String, _ t: String) -> String {
+    let a = Array(s)
+    let need = t.reduce(into: [Character: Int]()) { $0[$1, default: 0] += 1 }
+    var have = [Character: Int](), formed = 0
+    var left = 0, bestLen = Int.max, bestStart = 0
+    for right in 0..<a.count {
+        let c = a[right]
+        have[c, default: 0] += 1
+        if have[c] == need[c] { formed += 1 }
+        while formed == need.count {
+            if right - left + 1 < bestLen { bestLen = right - left + 1; bestStart = left }
+            let d = a[left]
+            have[d]! -= 1
+            if let n = need[d], have[d]! < n { formed -= 1 }
+            left += 1
+        }
+    }
+    return bestLen == Int.max ? "" : String(a[bestStart..<bestStart + bestLen])
+}
+</script>
+  <div class="box tip"><b>Fixed-size windows</b> (length exactly k, as in Permutation in String) are simpler: add <code>a[right]</code>, and once <code>right &gt;= k</code> remove <code>a[right - k]</code>. No inner while loop.</div>
+
+  <h3>Prefix sums</h3>
+  <p>If <code>prefix[j] - prefix[i] == k</code>, the subarray between them sums to k. Store how often each prefix has appeared. This works with negative numbers, where a sliding window fails.</p>
+<script type="text/swift">
+func subarraySum(_ nums: [Int], _ k: Int) -> Int {
+    var count = [0: 1]                  // the empty prefix
+    var sum = 0, answer = 0
+    for n in nums {
+        sum += n
+        answer += count[sum - k, default: 0]
+        count[sum, default: 0] += 1
+    }
+    return answer
+}
+
+// Product of Array Except Self: prefix pass, then suffix pass
+func productExceptSelf(_ nums: [Int]) -> [Int] {
+    var res = [Int](repeating: 1, count: nums.count)
+    var pre = 1
+    for i in 0..<nums.count { res[i] = pre; pre *= nums[i] }
+    var suf = 1
+    for i in stride(from: nums.count - 1, through: 0, by: -1) { res[i] *= suf; suf *= nums[i] }
+    return res
+}
+</script>
+
+  <h3>Palindromes: expand around centre</h3>
+<script type="text/swift">
+func longestPalindrome(_ s: String) -> String {
+    let a = Array(s)
+    var start = 0, len = 0
+    func expand(_ l: Int, _ r: Int) {
+        var l = l, r = r
+        while l >= 0 && r < a.count && a[l] == a[r] { l -= 1; r += 1 }
+        if r - l - 1 > len { start = l + 1; len = r - l - 1 }
+    }
+    for i in 0..<a.count { expand(i, i); expand(i, i + 1) }   // odd and even centres
+    return String(a[start..<start + len])
+}
+</script>
+
+  <h3>Matrices</h3>
+  <p>Treat a matrix as <code>[[Int]]</code> with <code>R = m.count</code>, <code>C = m[0].count</code>. Most matrix problems are index bookkeeping.</p>
+<script type="text/swift">
+// Rotate 90° clockwise in place: transpose, then reverse each row
+func rotate(_ m: inout [[Int]]) {
+    let n = m.count
+    for i in 0..<n {
+        for j in (i + 1)..<n { (m[i][j], m[j][i]) = (m[j][i], m[i][j]) }
+    }
+    for i in 0..<n { m[i].reverse() }
+}
+
+// Spiral order: shrink four boundaries
+func spiralOrder(_ m: [[Int]]) -> [Int] {
+    var res = [Int]()
+    var top = 0, bottom = m.count - 1, left = 0, right = m[0].count - 1
+    while top <= bottom && left <= right {
+        for c in stride(from: left, through: right, by: 1) { res.append(m[top][c]) }
+        top += 1
+        for r in stride(from: top, through: bottom, by: 1) { res.append(m[r][right]) }
+        right -= 1
+        if top <= bottom {
+            for c in stride(from: right, through: left, by: -1) { res.append(m[bottom][c]) }
+            bottom -= 1
+        }
+        if left <= right {
+            for r in stride(from: bottom, through: top, by: -1) { res.append(m[r][left]) }
+            left += 1
+        }
+    }
+    return res
+}
+</script>
+  <div class="box warn"><b>Watch out:</b> <code>(i + 1)..&lt;n</code> is fine when <code>i + 1 == n</code> (empty range), but <code>(i + 1)...(n - 1)</code> crashes there. Use half-open ranges.</div>
+
+  <h3>Check yourself</h3>
+  <details class="qa"><summary>Why does sliding window fail for "subarray sum equals k" with negatives?</summary><p>Shrinking the window no longer always lowers the sum, so you can't tell which side to move. Prefix sums don't rely on that.</p></details>
+  <details class="qa"><summary>In Container With Most Water, why move the shorter wall?</summary><p>The area is limited by the shorter wall. Moving the taller one can only shrink the width without raising the limit, so it can never help.</p></details>
+  <details class="qa"><summary>How many centres does a string of length n have?</summary><p>2n − 1: n single characters (odd lengths) and n − 1 gaps (even lengths).</p></details>
+  <div class="deeper" data-sac="3Sum and 4Sum|Two-Sum Problem|Palindromes|Array2D|Brute-Force String Search|Knuth-Morris-Pratt"><b>Go deeper:</b> </div>
+  <div class="probs" data-ch="c3"></div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section class="page chapter" id="c4">
+  <h2><span class="num">4</span>Hashing</h2>
+  <p class="lede">Trade memory for speed: "have I seen this before?" becomes O(1).</p>
+  <div class="box spot"><b>Spot it:</b>
+    <ul>
+      <li><b>"find a pair / complement"</b> in unsorted data → dictionary of value → index.</li>
+      <li><b>"duplicate", "unique", "seen before"</b> → Set.</li>
+      <li><b>"anagram", "same characters", "frequency"</b> → counts (dictionary or 26-slot array).</li>
+      <li><b>"group by"</b> → dictionary from a canonical key to a list.</li>
+      <li><b>"O(n)" where sorting would be O(n log n)</b> → hash it.</li>
+    </ul>
+  </div>
+<script type="text/swift">
+// Group anagrams: the sorted letters are the key
+func groupAnagrams(_ strs: [String]) -> [[String]] {
+    Array(Dictionary(grouping: strs, by: { String($0.sorted()) }).values)
+}
+
+// Longest consecutive sequence in O(n)
+func longestConsecutive(_ nums: [Int]) -> Int {
+    let set = Set(nums)
+    var best = 0
+    for n in set where !set.contains(n - 1) {   // only start at sequence heads
+        var length = 1
+        while set.contains(n + length) { length += 1 }
+        best = max(best, length)
+    }
+    return best
+}
+
+// Anagram check with a 26-slot array: faster than a dictionary
+func isAnagram(_ s: String, _ t: String) -> Bool {
+    var count = [Int](repeating: 0, count: 26)
+    for b in s.utf8 { count[Int(b - 97)] += 1 }
+    for b in t.utf8 { count[Int(b - 97)] -= 1 }
+    return count.allSatisfy { $0 == 0 }
+}
+</script>
+
+  <h3>Dictionary &amp; Set API you'll actually use</h3>
+<script type="text/swift">
+var d = [String: Int]()
+d["a"] = 1                         // insert or update
+d["a", default: 0] += 1            // counting
+d["a"] = nil                       // remove
+if let v = d["b"] { print(v) }     // lookup returns an optional
+for (k, v) in d { }                // random order!
+let byCount = d.sorted { $0.value > $1.value }        // [(key, value)]
+let keys = Array(d.keys), values = Array(d.values)
+
+var s: Set = [1, 2, 3]
+s.insert(4); s.remove(1)
+let both = s.intersection([2, 9]), either = s.union([7]), onlyS = s.subtracting([2])
+let (inserted, _) = s.insert(2)    // inserted == false: already present
+</script>
+  <div class="box tip"><b>Custom keys:</b> Any type that conforms to <code>Hashable</code> can be a dictionary key or set element. For structs whose properties are all hashable, Swift writes the conformance for you: <code>struct Key: Hashable { let a: Int; let b: Int }</code>. An array like <code>[Int]</code> is also Hashable, so a 26-count array can be an anagram key.</div>
+
+  <h3>Check yourself</h3>
+  <details class="qa"><summary>Why is Longest Consecutive Sequence O(n) despite the inner while loop?</summary><p>The inner loop only runs from sequence heads, so each number is visited by it at most once overall.</p></details>
+  <details class="qa"><summary>What's the worst case of a hash lookup?</summary><p>O(n) if everything collides. In practice, and in interviews, treat it as O(1) average.</p></details>
+  <div class="deeper" data-sac="Hash Table|Hash Set|Two-Sum Problem|Multiset|Count Occurrences"><b>Go deeper:</b> </div>
+  <div class="probs" data-ch="c4"></div>
+</section>
+
+<!-- ================= 5 ================= -->
+<section class="page chapter" id="c5">
+  <h2><span class="num">5</span>Stacks &amp; Queues</h2>
+  <p class="lede">A stack is last-in-first-out; a queue is first-in-first-out. A Swift array is already a stack.</p>
+  <div class="box spot"><b>Spot it:</b>
+    <ul>
+      <li><b>"valid parentheses", "nested", "undo", "evaluate expression"</b> → stack.</li>
+      <li><b>"next greater / smaller element", "days until warmer", "span"</b> → monotonic stack.</li>
+      <li><b>"largest rectangle", "trapping water"</b> → monotonic stack (or two pointers).</li>
+      <li><b>"maximum in every window of size k"</b> → monotonic deque.</li>
+      <li><b>"level by level", "shortest steps"</b> → queue (BFS, Chapter 11).</li>
+    </ul>
+  </div>
+
+  <h3>Stack: matching brackets</h3>
+<script type="text/swift">
+func isValid(_ s: String) -> Bool {
+    let pairs: [Character: Character] = [")": "(", "]": "[", "}": "{"]
+    var stack = [Character]()
+    for ch in s {
+        if let open = pairs[ch] {
+            if stack.popLast() != open { return false }
+        } else {
+            stack.append(ch)
+        }
+    }
+    return stack.isEmpty
+}
+
+// Min Stack: store the minimum alongside each value
+class MinStack {
+    private var s: [(val: Int, min: Int)] = []
+    func push(_ v: Int) { s.append((v, min(v, s.last?.min ?? v))) }
+    func pop() { s.removeLast() }
+    func top() -> Int { s.last!.val }
+    func getMin() -> Int { s.last!.min }
+}
+</script>
+
+  <h3>Monotonic stack: next greater element</h3>
+  <p>Keep indices whose values are decreasing. When a bigger value arrives, it is the "next greater" for everything it pops. Each index is pushed and popped once: O(n).</p>
+<script type="text/swift">
+func dailyTemperatures(_ t: [Int]) -> [Int] {
+    var answer = Array(repeating: 0, count: t.count)
+    var stack = [Int]()                       // indices, temperatures decreasing
+    for (i, x) in t.enumerated() {
+        while let top = stack.last, t[top] < x {
+            stack.removeLast()
+            answer[top] = i - top
+        }
+        stack.append(i)
+    }
+    return answer
+}
+
+// Largest rectangle: increasing stack; a pop means the bar's right edge is found
+func largestRectangleArea(_ heights: [Int]) -> Int {
+    let h = heights + [0]                     // sentinel flushes the stack
+    var stack = [Int](), best = 0
+    for i in 0..<h.count {
+        while let top = stack.last, h[top] >= h[i] {
+            stack.removeLast()
+            let leftEdge = stack.last ?? -1
+            best = max(best, h[top] * (i - leftEdge - 1))
+        }
+        stack.append(i)
+    }
+    return best
+}
+</script>
+
+  <h3>An O(1) queue</h3>
+  <p><code>removeFirst()</code> is O(n), so keep a moving <code>head</code> index instead, and compact the array now and then.</p>
+<script type="text/swift">
+struct Queue<T> {
+    private var items: [T] = []
+    private var head = 0
+
+    var isEmpty: Bool { head >= items.count }
+    var count: Int { items.count - head }
+
+    mutating func enqueue(_ x: T) { items.append(x) }
+
+    mutating func dequeue() -> T? {
+        guard head < items.count else { return nil }
+        let x = items[head]
+        head += 1
+        if head > 64 && head * 2 > items.count {   // reclaim space occasionally
+            items.removeFirst(head)
+            head = 0
+        }
+        return x
+    }
+}
+</script>
+
+  <h3>Monotonic deque: sliding window maximum</h3>
+  <p>An array plus a <code>head</code> index works as a deque: pop the front by moving <code>head</code>, pop the back with <code>removeLast()</code>.</p>
+<script type="text/swift">
+func maxSlidingWindow(_ nums: [Int], _ k: Int) -> [Int] {
+    var dq = [Int](), head = 0                // indices; values decreasing from head
+    var res = [Int]()
+    for i in 0..<nums.count {
+        if head < dq.count && dq[head] <= i - k { head += 1 }              // left the window
+        while dq.count > head && nums[dq[dq.count - 1]] <= nums[i] { dq.removeLast() }
+        dq.append(i)
+        if i >= k - 1 { res.append(nums[dq[head]]) }
+    }
+    return res
+}
+</script>
+
+  <h3>Check yourself</h3>
+  <details class="qa"><summary>Stack of indices or of values?</summary><p>Usually indices: you can always read the value with <code>a[i]</code>, and you often need distances (<code>i - top</code>).</p></details>
+  <details class="qa"><summary>Increasing or decreasing stack for "next greater"?</summary><p>Decreasing. A bigger element breaks the order and resolves the pops. For "next smaller", keep it increasing.</p></details>
+  <div class="deeper" data-sac="Stack|Queue|Deque|Ring Buffer|Shunting Yard"><b>Go deeper:</b> </div>
+  <div class="probs" data-ch="c5"></div>
+</section>
+
+<!-- ================= 6 ================= -->
+<section class="page chapter" id="c6">
+  <h2><span class="num">6</span>Linked Lists</h2>
+  <p class="lede">Nodes are classes because they need shared identity. Compare nodes with <code>===</code>, values with <code>==</code>.</p>
+  <div class="box spot"><b>Spot it:</b>
+    <ul>
+      <li><b>"cycle", "middle", "k-th from end"</b> → fast and slow pointers.</li>
+      <li><b>"reverse", "reorder", "palindrome list"</b> → in-place reversal (often of the second half).</li>
+      <li><b>"merge", "remove", "insert" at the head</b> → dummy head node.</li>
+      <li><b>"O(1) get and put with eviction"</b> → dictionary + doubly linked list (LRU).</li>
+    </ul>
+  </div>
+<script type="text/swift">
+class ListNode {
+    var val: Int
+    var next: ListNode?
+    init(_ val: Int, _ next: ListNode? = nil) { self.val = val; self.next = next }
+}
+
+func reverseList(_ head: ListNode?) -> ListNode? {
+    var prev: ListNode? = nil
+    var cur = head
+    while let node = cur {
+        let next = node.next
+        node.next = prev
+        prev = node
+        cur = next
+    }
+    return prev
+}
+
+// Floyd's fast/slow pointers
+func hasCycle(_ head: ListNode?) -> Bool {
+    var slow = head, fast = head
+    while fast != nil && fast?.next != nil {
+        slow = slow?.next
+        fast = fast?.next?.next
+        if slow === fast { return true }
+    }
+    return false
+}
+
+// A dummy head removes edge cases
+func mergeTwoLists(_ a: ListNode?, _ b: ListNode?) -> ListNode? {
+    let dummy = ListNode(0)
+    var tail = dummy, l1 = a, l2 = b
+    while let x = l1, let y = l2 {
+        if x.val <= y.val { tail.next = x; l1 = x.next }
+        else              { tail.next = y; l2 = y.next }
+        tail = tail.next!
+    }
+    tail.next = l1 ?? l2
+    return dummy.next
+}
+
+// Remove n-th from end: fast runs n+1 ahead of slow
+func removeNthFromEnd(_ head: ListNode?, _ n: Int) -> ListNode? {
+    let dummy = ListNode(0, head)
+    var fast: ListNode? = dummy, slow: ListNode? = dummy
+    for _ in 0...n { fast = fast?.next }
+    while fast != nil { fast = fast?.next; slow = slow?.next }
+    slow?.next = slow?.next?.next
+    return dummy.next
+}
+</script>
+
+  <h3>LRU Cache: dictionary + doubly linked list</h3>
+<script type="text/swift">
+final class LRUCache {
+    final class Node {
+        let key: Int; var val: Int
+        weak var prev: Node?                    // weak: avoids a retain cycle
+        var next: Node?
+        init(_ k: Int, _ v: Int) { key = k; val = v }
+    }
+    private let cap: Int
+    private var map = [Int: Node]()
+    private let head = Node(0, 0), tail = Node(0, 0)    // sentinels
+
+    init(_ capacity: Int) { cap = capacity; head.next = tail; tail.prev = head }
+
+    private func remove(_ n: Node) { n.prev?.next = n.next; n.next?.prev = n.prev }
+    private func addFront(_ n: Node) {
+        n.next = head.next; n.prev = head
+        head.next?.prev = n; head.next = n
+    }
+
+    func get(_ key: Int) -> Int {
+        guard let n = map[key] else { return -1 }
+        remove(n); addFront(n)
+        return n.val
+    }
+
+    func put(_ key: Int, _ value: Int) {
+        if let n = map[key] { n.val = value; remove(n); addFront(n); return }
+        let n = Node(key, value)
+        map[key] = n; addFront(n)
+        if map.count > cap, let lru = tail.prev { remove(lru); map[lru.key] = nil }
+    }
+}
+</script>
+  <div class="box tip"><b>Draw it.</b> Before writing pointer code, sketch three nodes and the arrows you'll change, in order. Most linked-list bugs are lost references: save <code>next</code> before you overwrite it.</div>
+
+  <h3>Check yourself</h3>
+  <details class="qa"><summary>Where do slow and fast meet if the list has a cycle, and how do you find the cycle's start?</summary><p>Somewhere inside the cycle. Reset one pointer to the head and move both one step at a time; they meet at the cycle's start.</p></details>
+  <details class="qa"><summary>Why does a dummy head help?</summary><p>The real head might be removed or replaced. With a dummy in front, every real node has a predecessor, so there's no special case.</p></details>
+  <div class="deeper" data-sac="Linked List|Singly Linked List|LRU Cache|Skip-List"><b>Go deeper:</b> </div>
+  <div class="probs" data-ch="c6"></div>
+</section>
+
+<!-- ================= 7 ================= -->
+<section class="page chapter" id="c7">
+  <h2><span class="num">7</span>Sorting &amp; Quickselect</h2>
+  <p class="lede">In practice you'll call <code>sort()</code>, which is O(n log n). Writing merge sort and quicksort teaches divide and conquer, and sorting first is the opening move of many solutions.</p>
+  <div class="box spot"><b>Spot it:</b>
+    <ul>
+      <li><b>"intervals", "meetings", "greedy by deadline"</b> → sort first.</li>
+      <li><b>"k-th largest / smallest"</b> → quickselect O(n) average, or a heap (Chapter 10).</li>
+      <li><b>"only values 0, 1, 2" or a small value range</b> → counting sort / Dutch flag.</li>
+      <li><b>"arrange to form the largest number"</b> → custom comparator.</li>
+    </ul>
+  </div>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Algorithm</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable</th></tr></thead>
+    <tbody>
+    <tr><td>Merge sort</td><td>n log n</td><td>n log n</td><td>O(n)</td><td>yes</td></tr>
+    <tr><td>Quicksort</td><td>n log n</td><td>n²</td><td>O(log n)</td><td>no</td></tr>
+    <tr><td>Heap sort</td><td>n log n</td><td>n log n</td><td>O(1)</td><td>no</td></tr>
+    <tr><td>Insertion sort</td><td>n²</td><td>n²</td><td>O(1)</td><td>yes (fast when nearly sorted)</td></tr>
+    <tr><td>Counting sort</td><td>n + k</td><td>n + k</td><td>O(k)</td><td>yes (k = value range)</td></tr>
+    <tr><td>Swift <code>sort()</code></td><td>n log n</td><td>n log n</td><td>O(n)</td><td>in practice</td></tr>
+    </tbody>
+  </table></div>
+<script type="text/swift">
+func mergeSort(_ a: [Int]) -> [Int] {
+    guard a.count > 1 else { return a }
+    let mid = a.count / 2
+    let left = mergeSort(Array(a[..<mid]))
+    let right = mergeSort(Array(a[mid...]))
+    var result = [Int](); result.reserveCapacity(a.count)
+    var i = 0, j = 0
+    while i < left.count && j < right.count {
+        if left[i] <= right[j] { result.append(left[i]); i += 1 }
+        else                   { result.append(right[j]); j += 1 }
+    }
+    result.append(contentsOf: left[i...])
+    result.append(contentsOf: right[j...])
+    return result
+}
+
+func quickSort(_ a: inout [Int], _ lo: Int, _ hi: Int) {
+    guard lo < hi else { return }
+    a.swapAt(Int.random(in: lo...hi), hi)        // random pivot avoids the n² case
+    let pivot = a[hi]
+    var i = lo
+    for j in lo..<hi where a[j] < pivot {
+        a.swapAt(i, j); i += 1
+    }
+    a.swapAt(i, hi)
+    quickSort(&a, lo, i - 1)
+    quickSort(&a, i + 1, hi)
+}
+// usage: quickSort(&arr, 0, arr.count - 1)
+
+// Quickselect: partition, then recurse into one side only. O(n) average
+func findKthLargest(_ nums: [Int], _ k: Int) -> Int {
+    var a = nums
+    let target = a.count - k                     // index in ascending order
+    var lo = 0, hi = a.count - 1
+    while true {
+        a.swapAt(Int.random(in: lo...hi), hi)
+        let pivot = a[hi]
+        var i = lo
+        for j in lo..<hi where a[j] < pivot { a.swapAt(i, j); i += 1 }
+        a.swapAt(i, hi)
+        if i == target { return a[i] }
+        if i < target { lo = i + 1 } else { hi = i - 1 }
+    }
+}
+
+// Dutch national flag (Sort Colors): one pass, three regions
+func sortColors(_ a: inout [Int]) {
+    var low = 0, mid = 0, high = a.count - 1
+    while mid <= high {
+        switch a[mid] {
+        case 0: a.swapAt(low, mid); low += 1; mid += 1
+        case 1: mid += 1
+        default: a.swapAt(mid, high); high -= 1
+        }
+    }
+}
+
+// Custom sorting: by second element, then by first
+let pairs = [[1, 3], [2, 1], [0, 3]]
+let sortedPairs = pairs.sorted { ($0[1], $0[0]) < ($1[1], $1[0]) }
+</script>
+  <div class="box tip"><b>Tuple comparison:</b> Swift compares tuples of up to 6 comparable elements with <code>&lt;</code>, which makes multi-key sorting a one-liner.</div>
+
+  <h3>Check yourself</h3>
+  <details class="qa"><summary>When is quicksort O(n²)?</summary><p>When the pivot is always the smallest or largest, as with a last-element pivot on sorted input. A random pivot makes this very unlikely.</p></details>
+  <details class="qa"><summary>Why does stability matter?</summary><p>When you sort by one key and then another, a stable sort keeps the earlier order among ties, so multi-pass sorting works.</p></details>
+  <div class="deeper" data-sac="Merge Sort|Quicksort|Heap Sort|Insertion Sort|Counting Sort|Radix Sort|Kth Largest Element|Introsort"><b>Go deeper:</b> </div>
+  <div class="probs" data-ch="c7"></div>
+</section>
+
+<!-- ================= 8 ================= -->
+<section class="page chapter" id="c8">
+  <h2><span class="num">8</span>Binary Search</h2>
+  <p class="lede">Learn one template well: find the first index where a condition becomes true.</p>
+  <div class="box spot"><b>Spot it:</b>
+    <ul>
+      <li><b>"sorted array"</b> + find / insert position / first or last occurrence → lower bound.</li>
+      <li><b>"rotated sorted array"</b> → binary search, checking which half is sorted.</li>
+      <li><b>"minimum speed / capacity / largest minimum such that…"</b> → binary search on the answer.</li>
+      <li><b>"O(log n)"</b> in the requirements → almost certainly binary search.</li>
+    </ul>
+  </div>
+<script type="text/swift">
+// First index i with a[i] >= target (a.count if none)
+func lowerBound(_ a: [Int], _ target: Int) -> Int {
+    var lo = 0, hi = a.count
+    while lo < hi {
+        let mid = lo + (hi - lo) / 2
+        if a[mid] < target { lo = mid + 1 } else { hi = mid }
+    }
+    return lo
+}
+// Last occurrence of target: lowerBound(a, target + 1) - 1
+
+// Binary search on the answer: minimum eating speed
+func minEatingSpeed(_ piles: [Int], _ h: Int) -> Int {
+    var lo = 1, hi = piles.max()!
+    while lo < hi {
+        let k = lo + (hi - lo) / 2
+        let hours = piles.reduce(0) { $0 + ($1 + k - 1) / k }   // ceiling division
+        if hours <= h { hi = k } else { lo = k + 1 }
+    }
+    return lo
+}
+
+// Rotated sorted array: one half is always sorted
+func search(_ a: [Int], _ target: Int) -> Int {
+    var lo = 0, hi = a.count - 1
+    while lo <= hi {
+        let mid = lo + (hi - lo) / 2
+        if a[mid] == target { return mid }
+        if a[lo] <= a[mid] {                          // left half sorted
+            if a[lo] <= target && target < a[mid] { hi = mid - 1 } else { lo = mid + 1 }
+        } else {                                      // right half sorted
+            if a[mid] < target && target <= a[hi] { lo = mid + 1 } else { hi = mid - 1 }
+        }
+    }
+    return -1
+}
+
+func findMin(_ a: [Int]) -> Int {
+    var lo = 0, hi = a.count - 1
+    while lo < hi {
+        let mid = lo + (hi - lo) / 2
+        if a[mid] > a[hi] { lo = mid + 1 } else { hi = mid }   // min is right of mid
+    }
+    return a[lo]
+}
+</script>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Goal</th><th>Loop</th><th>Update</th><th>Answer</th></tr></thead>
+    <tbody>
+    <tr><td>Exact match</td><td><code>lo &lt;= hi</code></td><td><code>lo = mid + 1</code> / <code>hi = mid - 1</code></td><td>return inside loop</td></tr>
+    <tr><td>First true</td><td><code>lo &lt; hi</code></td><td>true: <code>hi = mid</code>; false: <code>lo = mid + 1</code></td><td><code>lo</code></td></tr>
+    <tr><td>Last true</td><td><code>lo &lt; hi</code>, <code>mid = lo + (hi - lo + 1) / 2</code></td><td>true: <code>lo = mid</code>; false: <code>hi = mid - 1</code></td><td><code>lo</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="box tip"><b>Binary search on the answer:</b> If you can write <code>func feasible(_ x: Int) -> Bool</code> and it flips from false to true exactly once as x grows, you can binary search on x. Set <code>lo</code> and <code>hi</code> to the smallest and largest possible answers.</div>
+  <div class="box warn"><b>Infinite loops:</b> In the "last true" form, rounding mid down with <code>lo = mid</code> loops forever when <code>hi == lo + 1</code>. Round up, as in the table.</div>
+
+  <h3>Check yourself</h3>
+  <details class="qa"><summary>Why <code>lo + (hi - lo) / 2</code> rather than <code>(lo + hi) / 2</code>?</summary><p>It avoids overflow when lo and hi are near <code>Int.max</code>. On 64-bit Swift that's rare with indices, but it matters when searching a value range.</p></details>
+  <details class="qa"><summary>In Koko Eating Bananas, what are lo and hi?</summary><p>lo = 1 (slowest useful speed), hi = the largest pile (any faster changes nothing).</p></details>
+  <div class="deeper" data-sac="Binary Search|Ordered Array|Count Occurrences"><b>Go deeper:</b> </div>
+  <div class="probs" data-ch="c8"></div>
+</section>
+
+<!-- ================= 9 ================= -->
+<section class="page chapter" id="c9">
+  <h2><span class="num">9</span>Trees &amp; BSTs</h2>
+  <p class="lede">Most tree problems come down to one question: what does each node need from its children, and what does it pass back up?</p>
+  <div class="box spot"><b>Spot it:</b>
+    <ul>
+      <li><b>"depth", "height", "balanced", "diameter", "path sum"</b> → post-order DFS that returns a value.</li>
+      <li><b>"level", "right side view", "minimum depth", "zigzag"</b> → BFS level by level.</li>
+      <li><b>"BST", "k-th smallest", "sorted order"</b> → in-order traversal visits values in sorted order.</li>
+      <li><b>"validate"</b> → pass allowed bounds down.</li>
+      <li><b>"ancestor"</b> → return the node when found in both subtrees.</li>
+      <li><b>"construct from traversals", "serialize"</b> → pre-order with an index.</li>
+    </ul>
+  </div>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Traversal</th><th>Order</th><th>Use it for</th></tr></thead>
+    <tbody>
+    <tr><td>Pre-order</td><td>node, left, right</td><td>copy, serialize, pass info down (bounds, path so far)</td></tr>
+    <tr><td>In-order</td><td>left, node, right</td><td>BST in sorted order, k-th smallest, validate</td></tr>
+    <tr><td>Post-order</td><td>left, right, node</td><td>heights, diameters, anything computed from children</td></tr>
+    <tr><td>Level-order</td><td>BFS by depth</td><td>levels, views, shortest depth</td></tr>
+    </tbody>
+  </table></div>
+<script type="text/swift">
+class TreeNode {                       // LeetCode provides this for you
+    var val: Int
+    var left: TreeNode?
+    var right: TreeNode?
+    init(_ val: Int) { self.val = val }
+}
+
+func maxDepth(_ root: TreeNode?) -> Int {
+    guard let n = root else { return 0 }
+    return 1 + max(maxDepth(n.left), maxDepth(n.right))
+}
+
+func invertTree(_ root: TreeNode?) -> TreeNode? {
+    guard let n = root else { return nil }
+    (n.left, n.right) = (invertTree(n.right), invertTree(n.left))
+    return n
+}
+
+// BFS level by level
+func levelOrder(_ root: TreeNode?) -> [[Int]] {
+    guard let root = root else { return [] }
+    var result = [[Int]](), level = [root]
+    while !level.isEmpty {
+        result.append(level.map { $0.val })
+        var next = [TreeNode]()
+        for n in level {
+            if let l = n.left { next.append(l) }
+            if let r = n.right { next.append(r) }
+        }
+        level = next
+    }
+    return result
+}
+
+// Validate a BST by passing down allowed bounds
+func isValidBST(_ root: TreeNode?, _ lo: Int = Int.min, _ hi: Int = Int.max) -> Bool {
+    guard let n = root else { return true }
+    guard n.val > lo && n.val < hi else { return false }
+    return isValidBST(n.left, lo, n.val) && isValidBST(n.right, n.val, hi)
+}
+</script>
+
+  <h3>The "return one thing, record another" pattern</h3>
+  <p>For diameter and max path sum, each call <b>returns</b> the best path going down one side (so the parent can extend it), and <b>records</b> the best path bending through this node in an outer variable.</p>
+<script type="text/swift">
+func maxPathSum(_ root: TreeNode?) -> Int {
+    var best = Int.min
+    func gain(_ n: TreeNode?) -> Int {
+        guard let n = n else { return 0 }
+        let l = max(0, gain(n.left)), r = max(0, gain(n.right))   // drop negative branches
+        best = max(best, n.val + l + r)       // path bends here
+        return n.val + max(l, r)              // parent can extend one side only
+    }
+    _ = gain(root)
+    return best
+}
+
+func lowestCommonAncestor(_ root: TreeNode?, _ p: TreeNode?, _ q: TreeNode?) -> TreeNode? {
+    guard let n = root else { return nil }
+    if n === p || n === q { return n }
+    let l = lowestCommonAncestor(n.left, p, q)
+    let r = lowestCommonAncestor(n.right, p, q)
+    if l != nil && r != nil { return n }      // p and q on different sides
+    return l ?? r
+}
+
+// Build from preorder + inorder
+func buildTree(_ preorder: [Int], _ inorder: [Int]) -> TreeNode? {
+    var pos = [Int: Int]()
+    for (i, v) in inorder.enumerated() { pos[v] = i }
+    var p = 0
+    func build(_ lo: Int, _ hi: Int) -> TreeNode? {   // covers inorder[lo...hi]
+        if lo > hi { return nil }
+        let node = TreeNode(preorder[p]); p += 1
+        let mid = pos[node.val]!
+        node.left = build(lo, mid - 1)
+        node.right = build(mid + 1, hi)
+        return node
+    }
+    return build(0, inorder.count - 1)
+}
+
+// Iterative in-order: k-th smallest in a BST
+func kthSmallest(_ root: TreeNode?, _ k: Int) -> Int {
+    var stack = [TreeNode]()
+    var cur = root
+    var k = k
+    while cur != nil || !stack.isEmpty {
+        while let n = cur { stack.append(n); cur = n.left }
+        let n = stack.removeLast()
+        k -= 1
+        if k == 0 { return n.val }
+        cur = n.right
+    }
+    return -1
+}
+</script>
+  <div class="box tip"><b>BST shortcut:</b> In a BST, the LCA of p and q is the first node whose value lies between them. Walk down from the root: go left if both are smaller, right if both are larger, otherwise stop.</div>
+
+  <h3>Check yourself</h3>
+  <details class="qa"><summary>Why isn't "left child &lt; node &lt; right child" enough to validate a BST?</summary><p>Every node in the left subtree must be smaller than the node, not just its direct child. Passing bounds down enforces the whole-subtree rule.</p></details>
+  <details class="qa"><summary>Time and space of a recursive DFS on a tree?</summary><p>O(n) time; O(h) space for the stack, which is O(log n) when balanced and O(n) when skewed.</p></details>
+  <div class="deeper" data-sac="Tree|Binary Tree|Binary Search Tree|AVL Tree|Red-Black Tree|Threaded Binary Tree|Segment Tree"><b>Go deeper:</b> </div>
+  <div class="probs" data-ch="c9"></div>
+</section>
+
+<!-- ================= 10 ================= -->
+<section class="page chapter" id="c10">
+  <h2><span class="num">10</span>Heaps &amp; Priority Queues</h2>
+  <p class="lede">A heap is a complete binary tree stored in an array. The parent of <code>i</code> is <code>(i-1)/2</code>; its children are <code>2i+1</code> and <code>2i+2</code>.</p>
+  <div class="box spot"><b>Spot it:</b>
+    <ul>
+      <li><b>"k largest / smallest / closest / most frequent"</b> → heap of size k (min-heap for k largest).</li>
+      <li><b>"merge k sorted"</b> → min-heap of the current heads.</li>
+      <li><b>"median of a stream"</b> → two heaps.</li>
+      <li><b>"always process the cheapest / earliest next"</b> → priority queue (Dijkstra, scheduling).</li>
+    </ul>
+  </div>
+<script type="text/swift">
+struct Heap<T> {
+    private var items: [T] = []
+    private let areSorted: (T, T) -> Bool    // < gives a min-heap, > a max-heap
+
+    init(sort: @escaping (T, T) -> Bool) { areSorted = sort }
+
+    var isEmpty: Bool { items.isEmpty }
+    var count: Int { items.count }
+    func peek() -> T? { items.first }
+
+    mutating func push(_ x: T) {
+        items.append(x)
+        var child = items.count - 1
+        while child > 0 {
+            let parent = (child - 1) / 2
+            guard areSorted(items[child], items[parent]) else { break }
+            items.swapAt(child, parent)
+            child = parent
+        }
+    }
+
+    mutating func pop() -> T? {
+        guard !items.isEmpty else { return nil }
+        items.swapAt(0, items.count - 1)
+        let top = items.removeLast()
+        var parent = 0
+        while true {
+            let l = 2 * parent + 1, r = l + 1
+            var best = parent
+            if l < items.count && areSorted(items[l], items[best]) { best = l }
+            if r < items.count && areSorted(items[r], items[best]) { best = r }
+            if best == parent { break }
+            items.swapAt(parent, best)
+            parent = best
+        }
+        return top
+    }
+}
+
+// Kth largest: keep a min-heap of size k
+func findKthLargest(_ nums: [Int], _ k: Int) -> Int {
+    var heap = Heap<Int>(sort: <)
+    for n in nums {
+        heap.push(n)
+        if heap.count > k { _ = heap.pop() }
+    }
+    return heap.peek()!
+}
+
+// Median of a stream: max-heap for the lower half, min-heap for the upper half
+class MedianFinder {
+    private var low = Heap<Int>(sort: >)
+    private var high = Heap<Int>(sort: <)
+    func addNum(_ num: Int) {
+        low.push(num)
+        high.push(low.pop()!)                          // largest of low moves up
+        if high.count > low.count { low.push(high.pop()!) }
+    }
+    func findMedian() -> Double {
+        low.count > high.count ? Double(low.peek()!)
+                               : Double(low.peek()! + high.peek()!) / 2
+    }
+}
+
+// Top K Frequent without a heap: bucket by frequency, O(n)
+func topKFrequent(_ nums: [Int], _ k: Int) -> [Int] {
+    let freq = nums.reduce(into: [Int: Int]()) { $0[$1, default: 0] += 1 }
+    var buckets = [[Int]](repeating: [], count: nums.count + 1)
+    for (n, f) in freq { buckets[f].append(n) }
+    var res = [Int]()
+    for f in stride(from: nums.count, through: 1, by: -1) {
+        res += buckets[f]
+        if res.count >= k { break }
+    }
+    return Array(res.prefix(k))
+}
+</script>
+  <div class="box tip"><b>Save this struct.</b> Keep it in your <a href="#kit">paste kit</a> and drop it into LeetCode whenever you need a priority queue. For nodes or tuples, pass a closure: <code>Heap&lt;ListNode&gt;(sort: { $0.val &lt; $1.val })</code>.</div>
+
+  <h3>Check yourself</h3>
+  <details class="qa"><summary>To keep the k <i>largest</i>, why a <i>min</i>-heap?</summary><p>The root is the smallest of your current k, which is the one to evict when something bigger arrives. The root ends up as the k-th largest.</p></details>
+  <details class="qa"><summary>Cost of building a heap by pushing n items vs heapify?</summary><p>n pushes cost O(n log n). Bottom-up heapify is O(n), but for interviews pushing is fine.</p></details>
+  <div class="deeper" data-sac="Heap|Priority Queue|Heap Sort|Bounded Priority Queue|Hashed Heap"><b>Go deeper:</b> </div>
+  <div class="probs" data-ch="c10"></div>
+</section>
+
+<!-- ================= 11 ================= -->
+<section class="page chapter" id="c11">
+  <h2><span class="num">11</span>Graphs</h2>
+  <p class="lede">Represent a graph as an adjacency list, <code>[[Int]]</code>, where <code>adj[u]</code> holds u's neighbours. A grid is a graph whose neighbours are the four adjacent cells.</p>
+  <div class="box spot"><b>Spot it:</b>
+    <ul>
+      <li><b>"islands", "regions", "connected"</b> → DFS/BFS flood fill, or union-find.</li>
+      <li><b>"minimum steps / moves / transformations"</b> (unweighted) → BFS.</li>
+      <li><b>"spreads every minute from several sources"</b> → multi-source BFS.</li>
+      <li><b>"prerequisites", "order of tasks", "dependencies"</b> → topological sort.</li>
+      <li><b>"redundant edge", "is it a tree", "merge accounts"</b> → union-find.</li>
+      <li><b>"cheapest / shortest with weights"</b> → Dijkstra (non-negative), Bellman-Ford (with k stops or negatives).</li>
+      <li><b>"two groups", "bipartite"</b> → 2-colouring BFS.</li>
+    </ul>
+  </div>
+
+  <h3>BFS: shortest path in an unweighted graph</h3>
+<script type="text/swift">
+func bfs(_ adj: [[Int]], _ start: Int) -> [Int] {
+    var dist = Array(repeating: -1, count: adj.count)
+    dist[start] = 0
+    var queue = [start], head = 0
+    while head < queue.count {
+        let u = queue[head]; head += 1
+        for v in adj[u] where dist[v] == -1 {
+            dist[v] = dist[u] + 1
+            queue.append(v)
+        }
+    }
+    return dist
+}
+</script>
+
+  <h3>Grids: flood fill and multi-source BFS</h3>
+<script type="text/swift">
+func numIslands(_ grid: [[Character]]) -> Int {
+    var g = grid
+    let R = g.count, C = g[0].count
+    func sink(_ r: Int, _ c: Int) {
+        guard r >= 0, r < R, c >= 0, c < C, g[r][c] == "1" else { return }
+        g[r][c] = "0"                                   // mark visited
+        sink(r + 1, c); sink(r - 1, c); sink(r, c + 1); sink(r, c - 1)
+    }
+    var count = 0
+    for r in 0..<R { for c in 0..<C where g[r][c] == "1" { count += 1; sink(r, c) } }
+    return count
+}
+
+func orangesRotting(_ grid: [[Int]]) -> Int {
+    var g = grid
+    let R = g.count, C = g[0].count
+    var queue = [(Int, Int)](), head = 0, fresh = 0
+    for r in 0..<R { for c in 0..<C {
+        if g[r][c] == 2 { queue.append((r, c)) } else if g[r][c] == 1 { fresh += 1 }
+    } }
+    let dirs = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+    var minutes = 0
+    while head < queue.count && fresh > 0 {
+        let end = queue.count                           // one level = one minute
+        while head < end {
+            let (r, c) = queue[head]; head += 1
+            for (dr, dc) in dirs {
+                let nr = r + dr, nc = c + dc
+                guard nr >= 0, nr < R, nc >= 0, nc < C, g[nr][nc] == 1 else { continue }
+                g[nr][nc] = 2; fresh -= 1
+                queue.append((nr, nc))
+            }
+        }
+        minutes += 1
+    }
+    return fresh == 0 ? minutes : -1
+}
+</script>
+
+  <h3>DFS: counting connected components</h3>
+<script type="text/swift">
+func countComponents(_ n: Int, _ edges: [[Int]]) -> Int {
+    var adj = Array(repeating: [Int](), count: n)
+    for e in edges { adj[e[0]].append(e[1]); adj[e[1]].append(e[0]) }
+    var seen = Array(repeating: false, count: n)
+    func dfs(_ u: Int) {
+        seen[u] = true
+        for v in adj[u] where !seen[v] { dfs(v) }
+    }
+    var count = 0
+    for i in 0..<n where !seen[i] { count += 1; dfs(i) }
+    return count
+}
+</script>
+
+  <h3>Topological sort (Kahn's algorithm)</h3>
+<script type="text/swift">
+func topoSort(_ n: Int, _ edges: [[Int]]) -> [Int]? {     // edge [a, b] means a before b
+    var adj = Array(repeating: [Int](), count: n)
+    var indegree = Array(repeating: 0, count: n)
+    for e in edges { adj[e[0]].append(e[1]); indegree[e[1]] += 1 }
+    var order = (0..<n).filter { indegree[$0] == 0 }, head = 0
+    while head < order.count {
+        let u = order[head]; head += 1
+        for v in adj[u] {
+            indegree[v] -= 1
+            if indegree[v] == 0 { order.append(v) }
+        }
+    }
+    return order.count == n ? order : nil                  // nil means there's a cycle
+}
+</script>
+  <div class="box warn"><b>Course Schedule input is reversed:</b> <code>[a, b]</code> there means "take b before a", so the edge is b → a.</div>
+
+  <h3>Union-Find</h3>
+<script type="text/swift">
+struct UnionFind {
+    private var parent: [Int], rank: [Int]
+    init(_ n: Int) { parent = Array(0..<n); rank = Array(repeating: 0, count: n) }
+
+    mutating func find(_ x: Int) -> Int {
+        if parent[x] != x {
+            let root = find(parent[x])
+            parent[x] = root                                 // path compression
+        }
+        return parent[x]
+    }
+
+    @discardableResult
+    mutating func union(_ a: Int, _ b: Int) -> Bool {
+        let ra = find(a), rb = find(b)
+        if ra == rb { return false }                         // already connected: a cycle
+        if rank[ra] < rank[rb] { parent[ra] = rb }
+        else if rank[ra] > rank[rb] { parent[rb] = ra }
+        else { parent[rb] = ra; rank[ra] += 1 }
+        return true
+    }
+}
+</script>
+
+  <h3>Dijkstra (uses the Heap from Chapter 10)</h3>
+<script type="text/swift">
+func dijkstra(_ adj: [[(to: Int, w: Int)]], _ src: Int) -> [Int] {
+    var dist = Array(repeating: Int.max, count: adj.count)
+    dist[src] = 0
+    var heap = Heap<(d: Int, node: Int)>(sort: { $0.d < $1.d })
+    heap.push((d: 0, node: src))
+    while let top = heap.pop() {
+        if top.d > dist[top.node] { continue }              // stale entry
+        for e in adj[top.node] {
+            let nd = top.d + e.w
+            if nd < dist[e.to] {
+                dist[e.to] = nd
+                heap.push((d: nd, node: e.to))
+            }
+        }
+    }
+    return dist
+}
+</script>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Problem</th><th>Algorithm</th><th>Time</th></tr></thead>
+    <tbody>
+    <tr><td>Shortest path, unweighted</td><td>BFS</td><td>O(V + E)</td></tr>
+    <tr><td>Shortest path, non-negative weights</td><td>Dijkstra</td><td>O(E log V)</td></tr>
+    <tr><td>Negative weights, or at most k edges</td><td>Bellman-Ford (k + 1 rounds)</td><td>O(k · E)</td></tr>
+    <tr><td>All pairs, small V</td><td>Floyd–Warshall</td><td>O(V³)</td></tr>
+    <tr><td>Minimum spanning tree</td><td>Kruskal (sort + union-find) or Prim (heap)</td><td>O(E log E)</td></tr>
+    <tr><td>Ordering with dependencies</td><td>Topological sort</td><td>O(V + E)</td></tr>
+    <tr><td>Cycle in directed graph</td><td>Topo sort leftovers, or DFS with 3 colours</td><td>O(V + E)</td></tr>
+    <tr><td>Cycle in undirected graph</td><td>Union-find</td><td>≈ O(E)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Check yourself</h3>
+  <details class="qa"><summary>Why mark a node visited when you <i>enqueue</i> it, not when you dequeue it?</summary><p>Otherwise the same node can be enqueued many times by different neighbours, which blows up time and memory.</p></details>
+  <details class="qa"><summary>Why doesn't Dijkstra work with negative edges?</summary><p>It finalizes a node when it's popped, assuming no later path can be cheaper. A negative edge breaks that assumption.</p></details>
+  <details class="qa"><summary>When is a graph with n nodes a tree?</summary><p>It has exactly n − 1 edges and is connected (equivalently, n − 1 edges and no cycle).</p></details>
+  <div class="deeper" data-sac="Graph|Breadth-First Search|Depth-First Search|Shortest Path (Unweighted)|Topological Sort|Union-Find|Dijkstra Algorithm|Single-Source Shortest Paths (Weighted)|All-Pairs Shortest Paths|Minimum Spanning Tree|A-Star"><b>Go deeper:</b> </div>
+  <div class="probs" data-ch="c11"></div>
+</section>
+
+<!-- ================= 12 ================= -->
+<section class="page chapter" id="c12">
+  <h2><span class="num">12</span>Recursion &amp; Backtracking</h2>
+  <p class="lede">Every backtracking problem follows the same three steps: choose, explore, un-choose.</p>
+  <div class="box spot"><b>Spot it:</b>
+    <ul>
+      <li><b>"all", "every", "list all possible"</b> combinations, subsets, permutations → backtracking.</li>
+      <li><b>"place N queens", "solve sudoku", "word in grid"</b> → backtracking with constraint checks.</li>
+      <li><b>small n (≤ 15–20)</b> and exponential output → backtracking is expected.</li>
+      <li>If they ask only for a <b>count</b> or <b>min/max</b>, check whether DP fits instead (Chapter 13).</li>
+    </ul>
+  </div>
+<script type="text/swift">
+func subsets(_ nums: [Int]) -> [[Int]] {
+    var result = [[Int]](), current = [Int]()
+    func backtrack(_ start: Int) {
+        result.append(current)
+        for i in start..<nums.count {
+            current.append(nums[i])      // choose
+            backtrack(i + 1)             // explore
+            current.removeLast()         // un-choose
+        }
+    }
+    backtrack(0)
+    return result
+}
+
+func permute(_ nums: [Int]) -> [[Int]] {
+    var result = [[Int]](), current = [Int]()
+    var used = Array(repeating: false, count: nums.count)
+    func backtrack() {
+        if current.count == nums.count { result.append(current); return }
+        for i in 0..<nums.count where !used[i] {
+            used[i] = true; current.append(nums[i])
+            backtrack()
+            current.removeLast(); used[i] = false
+        }
+    }
+    backtrack()
+    return result
+}
+
+func combinationSum(_ candidates: [Int], _ target: Int) -> [[Int]] {
+    var res = [[Int]](), cur = [Int]()
+    func go(_ start: Int, _ remain: Int) {
+        if remain == 0 { res.append(cur); return }
+        for i in start..<candidates.count where candidates[i] <= remain {
+            cur.append(candidates[i])
+            go(i, remain - candidates[i])       // i, not i + 1: reuse allowed
+            cur.removeLast()
+        }
+    }
+    go(0, target)
+    return res
+}
+
+// Grid backtracking: mark, explore, unmark (defer runs on every return path)
+func exist(_ board: [[Character]], _ word: String) -> Bool {
+    var b = board
+    let w = Array(word), R = b.count, C = b[0].count
+    func dfs(_ r: Int, _ c: Int, _ i: Int) -> Bool {
+        if i == w.count { return true }
+        guard r >= 0, r < R, c >= 0, c < C, b[r][c] == w[i] else { return false }
+        let saved = b[r][c]
+        b[r][c] = "#"
+        defer { b[r][c] = saved }
+        return dfs(r + 1, c, i + 1) || dfs(r - 1, c, i + 1)
+            || dfs(r, c + 1, i + 1) || dfs(r, c - 1, i + 1)
+    }
+    for r in 0..<R { for c in 0..<C where dfs(r, c, 0) { return true } }
+    return false
+}
+
+// Recursion that halves the problem: fast power, O(log n)
+func myPow(_ x: Double, _ n: Int) -> Double {
+    if n == 0 { return 1 }
+    if n < 0 { return 1 / myPow(x, -n) }
+    let half = myPow(x, n / 2)
+    return n % 2 == 0 ? half * half : half * half * x
+}
+</script>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Shape</th><th>Loop starts at</th><th>Recurse with</th><th>Count</th></tr></thead>
+    <tbody>
+    <tr><td>Subsets</td><td><code>start</code></td><td><code>i + 1</code></td><td>2ⁿ</td></tr>
+    <tr><td>Combinations (reuse allowed)</td><td><code>start</code></td><td><code>i</code></td><td>depends on target</td></tr>
+    <tr><td>Permutations</td><td><code>0</code>, skip <code>used</code></td><td>same</td><td>n!</td></tr>
+    <tr><td>With duplicates in input</td><td colspan="3">Sort first, then skip <code>i &gt; start &amp;&amp; nums[i] == nums[i-1]</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="box tip"><b>Prune early.</b> Sort candidates and <code>break</code> as soon as one exceeds the remaining target; for N-Queens keep sets for columns, <code>r - c</code> and <code>r + c</code> diagonals so each check is O(1).</div>
+
+  <h3>Check yourself</h3>
+  <details class="qa"><summary>Why <code>result.append(current)</code> and not a reference to it?</summary><p>In Swift, arrays are values, so appending stores a copy. (In Python you'd need <code>current[:]</code>.) One less bug to worry about.</p></details>
+  <details class="qa"><summary>Backtracking vs DP: how do you choose?</summary><p>If you must <i>list</i> every solution, backtrack. If you only need a count or an optimum and subproblems repeat, DP.</p></details>
+  <div class="deeper" data-sac="Combinatorics|Depth-First Search|Egg Drop Problem"><b>Go deeper:</b> </div>
+  <div class="probs" data-ch="c12"></div>
+</section>
+
+<!-- ================= 13 ================= -->
+<section class="page chapter" id="c13">
+  <h2><span class="num">13</span>Dynamic Programming</h2>
+  <p class="lede">DP is recursion plus memory. Define the state, write the transition, set the base cases, then pick an order to fill the table.</p>
+  <div class="box spot"><b>Spot it:</b>
+    <ul>
+      <li><b>"number of ways"</b>, <b>"minimum / maximum cost"</b>, <b>"is it possible"</b> with choices at each step → DP.</li>
+      <li><b>Brute force is a recursion that recomputes the same arguments</b> → memoize it.</li>
+      <li><b>Two strings</b> compared character by character → 2D DP on <code>(i, j)</code>.</li>
+      <li><b>"subset adds up to"</b> with each item used once → 0/1 knapsack.</li>
+      <li><b>"can't take adjacent"</b> → house robber shape.</li>
+    </ul>
+  </div>
+
+  <h3>The recipe</h3>
+  <ol class="steps">
+    <li><b>State:</b> what does <code>dp[i]</code> mean, in words?</li>
+    <li><b>Transition:</b> how does <code>dp[i]</code> follow from smaller states?</li>
+    <li><b>Base cases:</b> the smallest inputs.</li>
+    <li><b>Order:</b> fill so dependencies come first. Then shrink space if only the last row is used.</li>
+  </ol>
+
+  <h3>Top-down first: memoize the recursion</h3>
+<script type="text/swift">
+func uniquePaths(_ m: Int, _ n: Int) -> Int {
+    var memo = [Int: Int]()
+    func go(_ r: Int, _ c: Int) -> Int {
+        if r == 0 || c == 0 { return 1 }
+        let key = r * n + c                      // tuples can't be keys; encode them
+        if let v = memo[key] { return v }
+        let v = go(r - 1, c) + go(r, c - 1)
+        memo[key] = v
+        return v
+    }
+    return go(m - 1, n - 1)
+}
+</script>
+
+  <h3>1D DP</h3>
+<script type="text/swift">
+func climbStairs(_ n: Int) -> Int {
+    var a = 1, b = 1                    // ways(i), ways(i+1)
+    for _ in 0..<n { (a, b) = (b, a + b) }
+    return a
+}
+
+func rob(_ nums: [Int]) -> Int {
+    var prev = 0, cur = 0
+    for n in nums { (prev, cur) = (cur, max(cur, prev + n)) }
+    return cur
+}
+
+func coinChange(_ coins: [Int], _ amount: Int) -> Int {
+    var dp = Array(repeating: amount + 1, count: amount + 1)   // amount+1 = "infinity"
+    dp[0] = 0
+    for a in stride(from: 1, through: amount, by: 1) {         // safe when amount == 0
+        for c in coins where c <= a {
+            dp[a] = min(dp[a], dp[a - c] + 1)
+        }
+    }
+    return dp[amount] > amount ? -1 : dp[amount]
+}
+
+func numDecodings(_ s: String) -> Int {
+    let a = Array(s.utf8).map { Int($0) - 48 }               // digits
+    var prev2 = 1, prev1 = a[0] == 0 ? 0 : 1                 // dp[i-2], dp[i-1]
+    for i in 1..<a.count {
+        var cur = 0
+        if a[i] != 0 { cur += prev1 }                         // one digit
+        let two = a[i - 1] * 10 + a[i]
+        if two >= 10 && two <= 26 { cur += prev2 }            // two digits
+        (prev2, prev1) = (prev1, cur)
+    }
+    return prev1
+}
+
+func wordBreak(_ s: String, _ wordDict: [String]) -> Bool {
+    let a = Array(s), words = Set(wordDict)
+    var dp = [Bool](repeating: false, count: a.count + 1)     // dp[i]: a[0..<i] splits
+    dp[0] = true
+    for i in stride(from: 1, through: a.count, by: 1) {
+        for j in 0..<i where dp[j] && words.contains(String(a[j..<i])) { dp[i] = true; break }
+    }
+    return dp[a.count]
+}
+
+// LIS in O(n log n): tails[i] = smallest tail of an increasing run of length i+1
+func lengthOfLIS(_ nums: [Int]) -> Int {
+    var tails = [Int]()
+    for x in nums {
+        let i = lowerBound(tails, x)          // from Chapter 8
+        if i == tails.count { tails.append(x) } else { tails[i] = x }
+    }
+    return tails.count
+}
+</script>
+
+  <h3>Knapsack shapes</h3>
+<script type="text/swift">
+// 0/1 knapsack: each item once, so loop the target BACKWARDS
+func canPartition(_ nums: [Int]) -> Bool {
+    let total = nums.reduce(0, +)
+    guard total % 2 == 0 else { return false }
+    let target = total / 2
+    var dp = [Bool](repeating: false, count: target + 1)
+    dp[0] = true
+    for n in nums where n <= target {
+        for t in stride(from: target, through: n, by: -1) {
+            dp[t] = dp[t] || dp[t - n]
+        }
+    }
+    return dp[target]
+}
+
+// Unbounded, order matters (Combination Sum IV): target outer, items inner
+func combinationSum4(_ nums: [Int], _ target: Int) -> Int {
+    var dp = [Int](repeating: 0, count: target + 1)
+    dp[0] = 1
+    for t in stride(from: 1, through: target, by: 1) {
+        for n in nums where n <= t { dp[t] = dp[t] &+ dp[t - n] }   // &+: intermediate values can overflow
+    }
+    return dp[target]
+}
+</script>
+
+  <h3>2D DP on two strings</h3>
+<script type="text/swift">
+func longestCommonSubsequence(_ s1: String, _ s2: String) -> Int {
+    let x = Array(s1), y = Array(s2)
+    var dp = Array(repeating: Array(repeating: 0, count: y.count + 1), count: x.count + 1)
+    for i in 0..<x.count {
+        for j in 0..<y.count {
+            dp[i + 1][j + 1] = x[i] == y[j]
+                ? dp[i][j] + 1
+                : max(dp[i][j + 1], dp[i + 1][j])
+        }
+    }
+    return dp[x.count][y.count]
+}
+
+func minDistance(_ w1: String, _ w2: String) -> Int {      // Edit Distance
+    let a = Array(w1), b = Array(w2)
+    var dp = [[Int]](repeating: [Int](repeating: 0, count: b.count + 1), count: a.count + 1)
+    for i in 0...a.count { dp[i][0] = i }
+    for j in 0...b.count { dp[0][j] = j }
+    for i in 0..<a.count {
+        for j in 0..<b.count {
+            dp[i + 1][j + 1] = a[i] == b[j]
+                ? dp[i][j]
+                : 1 + min(dp[i][j], dp[i][j + 1], dp[i + 1][j])   // replace, delete, insert
+        }
+    }
+    return dp[a.count][b.count]
+}
+</script>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Family</th><th>State</th><th>Classic problems</th></tr></thead>
+    <tbody>
+    <tr><td>Fibonacci-style</td><td>dp[i] from dp[i−1], dp[i−2]</td><td>Climbing Stairs, House Robber, Decode Ways</td></tr>
+    <tr><td>Unbounded knapsack</td><td>dp[amount]</td><td>Coin Change, Combination Sum IV</td></tr>
+    <tr><td>0/1 knapsack</td><td>dp[sum], loop backwards</td><td>Partition Equal Subset Sum, Target Sum</td></tr>
+    <tr><td>Two sequences</td><td>dp[i][j] on prefixes</td><td>LCS, Edit Distance, Distinct Subsequences</td></tr>
+    <tr><td>Subsequence ending at i</td><td>dp[i] over j &lt; i</td><td>LIS, Word Break</td></tr>
+    <tr><td>Grid</td><td>dp[r][c] from up and left</td><td>Unique Paths, Minimum Path Sum</td></tr>
+    <tr><td>Interval</td><td>dp[l][r], grow length</td><td>Burst Balloons, Longest Palindromic Subsequence</td></tr>
+    <tr><td>State machine</td><td>dp[i][holding?]</td><td>Stock with Cooldown, Max Product Subarray (max and min)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box warn"><b>Overflow:</b> Python ints never overflow; Swift's do, and the program crashes. Use a sentinel like <code>amount + 1</code> instead of <code>Int.max</code> when you'll add to it, or use <code>&amp;+</code> if wrap-around is intended.</div>
+
+  <h3>Check yourself</h3>
+  <details class="qa"><summary>Why does 0/1 knapsack loop the target backwards?</summary><p>Going forwards, <code>dp[t - n]</code> may already include item n from this same round, so the item would be used twice. Backwards reads only last round's values.</p></details>
+  <details class="qa"><summary>Coin Change (min coins) vs Combination Sum IV (ordered ways): what differs?</summary><p>The transition: <code>min(dp[a - c] + 1)</code> vs <code>sum(dp[t - n])</code>. For counting <i>unordered</i> combinations (Coin Change II), put coins in the outer loop instead.</p></details>
+  <details class="qa"><summary>Maximum Product Subarray: why track the minimum too?</summary><p>A very negative product becomes the maximum after multiplying by another negative.</p></details>
+  <div class="deeper" data-sac="Longest Common Subsequence|Minimum Edit Distance|MinimumCoinChange|Egg Drop Problem"><b>Go deeper:</b> </div>
+  <div class="probs" data-ch="c13"></div>
+</section>
+
+<!-- ================= 14 ================= -->
+<section class="page chapter" id="c14">
+  <h2><span class="num">14</span>Greedy &amp; Intervals</h2>
+  <p class="lede">A greedy algorithm makes the locally best choice at each step. Try to break it with a counterexample before you trust it.</p>
+  <div class="box spot"><b>Spot it:</b>
+    <ul>
+      <li><b>"intervals", "meetings", "overlap"</b> → sort by start (merge) or by end (keep the most).</li>
+      <li><b>"minimum rooms / platforms"</b> → sorted starts and ends, or a min-heap of end times.</li>
+      <li><b>"can you reach the end", "minimum jumps"</b> → track the farthest reachable index.</li>
+      <li><b>"maximum subarray sum"</b> → Kadane.</li>
+      <li><b>"circular route", "gas"</b> → total balance check + reset start when the tank goes negative.</li>
+    </ul>
+  </div>
+<script type="text/swift">
+func merge(_ intervals: [[Int]]) -> [[Int]] {
+    var result = [[Int]]()
+    for iv in intervals.sorted(by: { $0[0] < $1[0] }) {
+        if let last = result.last, iv[0] <= last[1] {
+            result[result.count - 1][1] = max(last[1], iv[1])
+        } else {
+            result.append(iv)
+        }
+    }
+    return result
+}
+
+// Keep the intervals that end earliest; count the rest
+func eraseOverlapIntervals(_ intervals: [[Int]]) -> Int {
+    var end = Int.min, removed = 0
+    for iv in intervals.sorted(by: { $0[1] < $1[1] }) {
+        if iv[0] >= end { end = iv[1] } else { removed += 1 }
+    }
+    return removed
+}
+
+// Meeting Rooms II: how many meetings overlap at the busiest moment
+func minMeetingRooms(_ intervals: [[Int]]) -> Int {
+    let starts = intervals.map { $0[0] }.sorted()
+    let ends = intervals.map { $0[1] }.sorted()
+    var rooms = 0, best = 0, j = 0
+    for s in starts {
+        while j < ends.count && ends[j] <= s { j += 1; rooms -= 1 }
+        rooms += 1
+        best = max(best, rooms)
+    }
+    return best
+}
+
+// Kadane's algorithm: maximum subarray
+func maxSubArray(_ nums: [Int]) -> Int {
+    var best = nums[0], cur = 0
+    for n in nums {
+        cur = max(n, cur + n)       // extend, or start fresh at n
+        best = max(best, cur)
+    }
+    return best
+}
+
+func canJump(_ nums: [Int]) -> Bool {
+    var reach = 0
+    for (i, n) in nums.enumerated() {
+        if i > reach { return false }
+        reach = max(reach, i + n)
+    }
+    return true
+}
+
+func canCompleteCircuit(_ gas: [Int], _ cost: [Int]) -> Int {
+    var total = 0, tank = 0, start = 0
+    for i in 0..<gas.count {
+        let d = gas[i] - cost[i]
+        total += d; tank += d
+        if tank < 0 { start = i + 1; tank = 0 }    // no start in [start, i] works
+    }
+    return total >= 0 ? start : -1
+}
+</script>
+  <div class="box tip"><b>Interval overlap test:</b> <code>a.start &lt; b.end &amp;&amp; b.start &lt; a.end</code>. Check whether touching endpoints (<code>[1,2]</code> and <code>[2,3]</code>) count as overlapping in each problem; that's <code>&lt;</code> vs <code>&lt;=</code>.</div>
+
+  <h3>Check yourself</h3>
+  <details class="qa"><summary>For "remove the fewest intervals", why sort by end, not start?</summary><p>Keeping the interval that finishes first leaves the most room for the rest. Sorting by start can keep one long interval that blocks many short ones.</p></details>
+  <details class="qa"><summary>How do you convince yourself a greedy choice is right?</summary><p>An exchange argument: take any optimal answer and show you can swap in the greedy choice without making it worse. If you can't, look for a counterexample, then consider DP.</p></details>
+  <div class="deeper" data-sac="Huffman Coding|Set Cover (Unweighted)|Select Minimum Maximum"><b>Go deeper:</b> </div>
+  <div class="probs" data-ch="c14"></div>
+</section>
+
+<!-- ================= 15 ================= -->
+<section class="page chapter" id="c15">
+  <h2><span class="num">15</span>Tries</h2>
+  <p class="lede">A trie is a tree of characters. Inserting or looking up a word of length L takes O(L), whatever the size of the dictionary.</p>
+  <div class="box spot"><b>Spot it:</b>
+    <ul>
+      <li><b>"prefix", "starts with", "autocomplete"</b> → trie.</li>
+      <li><b>"search many words at once in a grid"</b> → trie + DFS (Word Search II).</li>
+      <li><b>"wildcard ." in search</b> → trie with DFS over all children.</li>
+    </ul>
+  </div>
+<script type="text/swift">
+final class TrieNode {
+    var children: [Character: TrieNode] = [:]
+    var isEnd = false
+}
+
+final class Trie {
+    private let root = TrieNode()
+
+    func insert(_ word: String) {
+        var node = root
+        for ch in word {
+            if node.children[ch] == nil { node.children[ch] = TrieNode() }
+            node = node.children[ch]!
+        }
+        node.isEnd = true
+    }
+
+    func search(_ word: String) -> Bool { find(word)?.isEnd ?? false }
+    func startsWith(_ prefix: String) -> Bool { find(prefix) != nil }
+
+    private func find(_ s: String) -> TrieNode? {
+        var node = root
+        for ch in s {
+            guard let next = node.children[ch] else { return nil }
+            node = next
+        }
+        return node
+    }
+}
+
+// Wildcard search: "." tries every child
+final class WordDictionary {
+    private let root = TrieNode()
+    func addWord(_ word: String) {
+        var node = root
+        for ch in word {
+            if node.children[ch] == nil { node.children[ch] = TrieNode() }
+            node = node.children[ch]!
+        }
+        node.isEnd = true
+    }
+    func search(_ word: String) -> Bool {
+        let w = Array(word)
+        func dfs(_ node: TrieNode, _ i: Int) -> Bool {
+            if i == w.count { return node.isEnd }
+            if w[i] == "." { return node.children.values.contains { dfs($0, i + 1) } }
+            guard let next = node.children[w[i]] else { return false }
+            return dfs(next, i + 1)
+        }
+        return dfs(root, 0)
+    }
+}
+</script>
+  <div class="box tip"><b>Faster children:</b> For lowercase-only input, <code>var children = [TrieNode?](repeating: nil, count: 26)</code> indexed by <code>Int(c.asciiValue! - 97)</code> beats a dictionary. For Word Search II, store the whole word at its end node and set it to nil once found, so it isn't reported twice.</div>
+
+  <h3>Check yourself</h3>
+  <details class="qa"><summary>Trie vs Set of strings for prefix queries?</summary><p>A Set answers "is this exact word present" in O(L) but "does any word start with p" needs a scan. A trie answers both in O(L).</p></details>
+  <div class="deeper" data-sac="Trie|Radix Tree|Ternary Search Tree"><b>Go deeper:</b> </div>
+  <div class="probs" data-ch="c15"></div>
+</section>
+
+<!-- ================= 16 ================= -->
+<section class="page chapter" id="c16">
+  <h2><span class="num">16</span>Bit Manipulation</h2>
+  <p class="lede">Five Blind 75 problems live here. A handful of identities is enough.</p>
+  <div class="box spot"><b>Spot it:</b>
+    <ul>
+      <li><b>"every element appears twice except one"</b> → XOR everything.</li>
+      <li><b>"without using + or −"</b> → XOR for the sum, AND-shift for the carry.</li>
+      <li><b>"count set bits", "power of two"</b> → <code>n &amp; (n − 1)</code>.</li>
+      <li><b>"all subsets" with n ≤ 20</b> → iterate masks <code>0..&lt;(1 &lt;&lt; n)</code>.</li>
+    </ul>
+  </div>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Expression</th><th>Meaning</th></tr></thead>
+    <tbody>
+    <tr><td><code>x &amp; 1</code></td><td>1 if x is odd</td></tr>
+    <tr><td><code>(x &gt;&gt; k) &amp; 1</code></td><td>bit k of x</td></tr>
+    <tr><td><code>x | (1 &lt;&lt; k)</code>, <code>x &amp; ~(1 &lt;&lt; k)</code>, <code>x ^ (1 &lt;&lt; k)</code></td><td>set, clear, toggle bit k</td></tr>
+    <tr><td><code>x &amp; (x - 1)</code></td><td>x with its lowest set bit cleared; 0 means x is a power of two (x &gt; 0)</td></tr>
+    <tr><td><code>x &amp; -x</code></td><td>only the lowest set bit</td></tr>
+    <tr><td><code>a ^ a == 0</code>, <code>a ^ 0 == a</code></td><td>pairs cancel under XOR</td></tr>
+    <tr><td><code>x.nonzeroBitCount</code>, <code>x.trailingZeroBitCount</code></td><td>Swift built-ins: popcount and trailing zeros</td></tr>
+    </tbody>
+  </table></div>
+<script type="text/swift">
+func hammingWeight(_ n: Int) -> Int {
+    var n = n, count = 0
+    while n != 0 { n &= n - 1; count += 1 }   // drop the lowest set bit each time
+    return count                             // or simply n.nonzeroBitCount
+}
+
+func countBits(_ n: Int) -> [Int] {
+    var bits = [Int](repeating: 0, count: n + 1)
+    for i in stride(from: 1, through: n, by: 1) { bits[i] = bits[i >> 1] + (i & 1) }
+    return bits
+}
+
+func missingNumber(_ nums: [Int]) -> Int {
+    var x = nums.count
+    for (i, n) in nums.enumerated() { x ^= i ^ n }   // every present value cancels
+    return x
+}
+
+func reverseBits(_ n: Int) -> Int {
+    var n = n, res = 0
+    for _ in 0..<32 { res = (res << 1) | (n & 1); n >>= 1 }
+    return res
+}
+
+func getSum(_ a: Int, _ b: Int) -> Int {
+    var a = a, b = b
+    while b != 0 {
+        let carry = (a & b) << 1
+        a ^= b                                // sum without carry
+        b = carry
+    }
+    return a
+}
+
+// All subsets with a bitmask
+func subsetsByMask(_ nums: [Int]) -> [[Int]] {
+    (0..<(1 << nums.count)).map { mask in
+        nums.indices.filter { mask >> $0 & 1 == 1 }.map { nums[$0] }
+    }
+}
+</script>
+  <div class="box warn"><b>Swift shifts are "smart":</b> <code>&lt;&lt;</code> and <code>&gt;&gt;</code> on <code>Int</code> never trap; shifting past the width gives 0 (or −1 for negative right shifts). Use <code>UInt32</code> when a problem means an unsigned 32-bit value.</div>
+
+  <h3>Check yourself</h3>
+  <details class="qa"><summary>Why does <code>n &amp; (n − 1)</code> clear the lowest set bit?</summary><p>Subtracting 1 flips the lowest set bit to 0 and all zeros below it to 1. AND with the original keeps everything above and clears the rest.</p></details>
+  <div class="deeper" data-sac="Bit Set|GCD|Karatsuba Multiplication"><b>Go deeper:</b> </div>
+  <div class="probs" data-ch="c16"></div>
+</section>
+
+<!-- ================= CHEAT SHEET ================= -->
+<section class="page chapter" id="cheat">
+  <h2><span class="num">★</span>Cheat Sheet: What to Use When</h2>
+  <p class="lede">Read the constraints, then the wording, then the input's shape. Each narrows the pattern down.</p>
+
+  <h3>Step 1: the constraints tell you the target complexity</h3>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Input size</th><th>Target</th><th>Likely techniques</th></tr></thead>
+    <tbody>
+    <tr><td>n ≤ 10–12</td><td>O(n!)</td><td>permutations, brute force backtracking</td></tr>
+    <tr><td>n ≤ 20–25</td><td>O(2ⁿ)</td><td>subsets, bitmask, backtracking with pruning</td></tr>
+    <tr><td>n ≤ 100–500</td><td>O(n³)</td><td>interval DP, Floyd–Warshall, triple loops</td></tr>
+    <tr><td>n ≤ 1,000–5,000</td><td>O(n²)</td><td>2D DP, all pairs, nested loops</td></tr>
+    <tr><td>n ≤ 10⁵–10⁶</td><td>O(n log n) or O(n)</td><td>sort, heap, binary search, two pointers, sliding window, hashing, BFS/DFS</td></tr>
+    <tr><td>values up to 10⁹ or more</td><td>O(log V)</td><td>binary search on the answer, math</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Step 2: the wording points at the pattern</h3>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>If the question says…</th><th>Reach for</th><th>See</th></tr></thead>
+    <tbody>
+    <tr><td>sorted array; pair / triplet with a sum</td><td>Two pointers</td><td><a href="#c3">3</a></td></tr>
+    <tr><td>longest / shortest <i>contiguous</i> subarray or substring with a condition</td><td>Sliding window</td><td><a href="#c3">3</a></td></tr>
+    <tr><td>subarray sum equals k (negatives allowed), count of subarrays</td><td>Prefix sum + dictionary</td><td><a href="#c3">3</a></td></tr>
+    <tr><td>palindromic substring</td><td>Expand around centre (or DP)</td><td><a href="#c3">3</a></td></tr>
+    <tr><td>rotate / spiral / in-place matrix</td><td>Index bookkeeping, transpose + reverse</td><td><a href="#c3">3</a></td></tr>
+    <tr><td>seen before, duplicate, complement, frequency, anagram</td><td>Dictionary / Set / 26-array</td><td><a href="#c4">4</a></td></tr>
+    <tr><td>O(n) for a consecutive-run question on unsorted data</td><td>Set, start only at run heads</td><td><a href="#c4">4</a></td></tr>
+    <tr><td>valid brackets, nested, evaluate expression, undo</td><td>Stack</td><td><a href="#c5">5</a></td></tr>
+    <tr><td>next greater / smaller, days until, span, histogram</td><td>Monotonic stack</td><td><a href="#c5">5</a></td></tr>
+    <tr><td>max / min of every window of size k</td><td>Monotonic deque</td><td><a href="#c5">5</a></td></tr>
+    <tr><td>cycle, middle node, k-th from end</td><td>Fast and slow pointers</td><td><a href="#c6">6</a></td></tr>
+    <tr><td>O(1) get/put with eviction of the oldest</td><td>Dictionary + doubly linked list</td><td><a href="#c6">6</a></td></tr>
+    <tr><td>k-th largest (one-off)</td><td>Quickselect or min-heap of size k</td><td><a href="#c7">7</a></td></tr>
+    <tr><td>sorted / rotated array, "O(log n)"</td><td>Binary search</td><td><a href="#c8">8</a></td></tr>
+    <tr><td>minimum capacity / speed / time such that it's possible</td><td>Binary search on the answer</td><td><a href="#c8">8</a></td></tr>
+    <tr><td>depth, height, diameter, path sum in a tree</td><td>Post-order DFS returning a value</td><td><a href="#c9">9</a></td></tr>
+    <tr><td>level, view from the side, zigzag</td><td>BFS level by level</td><td><a href="#c9">9</a></td></tr>
+    <tr><td>BST, k-th smallest, sorted order</td><td>In-order traversal</td><td><a href="#c9">9</a></td></tr>
+    <tr><td>top k, k closest, k most frequent, merge k sorted</td><td>Heap</td><td><a href="#c10">10</a></td></tr>
+    <tr><td>median of a stream</td><td>Two heaps</td><td><a href="#c10">10</a></td></tr>
+    <tr><td>islands, regions, connected cells</td><td>DFS / BFS flood fill</td><td><a href="#c11">11</a></td></tr>
+    <tr><td>minimum steps, shortest transformation (unweighted)</td><td>BFS</td><td><a href="#c11">11</a></td></tr>
+    <tr><td>spreads from several places each minute</td><td>Multi-source BFS</td><td><a href="#c11">11</a></td></tr>
+    <tr><td>prerequisites, order, dependencies, alien alphabet</td><td>Topological sort</td><td><a href="#c11">11</a></td></tr>
+    <tr><td>redundant connection, is it a valid tree, groups merging</td><td>Union-find</td><td><a href="#c11">11</a></td></tr>
+    <tr><td>cheapest / shortest path with weights</td><td>Dijkstra; Bellman-Ford if ≤ k stops</td><td><a href="#c11">11</a></td></tr>
+    <tr><td>list all combinations / subsets / permutations / boards</td><td>Backtracking</td><td><a href="#c12">12</a></td></tr>
+    <tr><td>number of ways; min/max cost; can you reach — with overlapping choices</td><td>Dynamic programming</td><td><a href="#c13">13</a></td></tr>
+    <tr><td>two strings compared (subsequence, edit, match)</td><td>2D DP on (i, j)</td><td><a href="#c13">13</a></td></tr>
+    <tr><td>pick numbers to hit a target sum, each once</td><td>0/1 knapsack DP</td><td><a href="#c13">13</a></td></tr>
+    <tr><td>intervals, meetings, overlaps</td><td>Sort + sweep (greedy)</td><td><a href="#c14">14</a></td></tr>
+    <tr><td>maximum subarray sum</td><td>Kadane</td><td><a href="#c14">14</a></td></tr>
+    <tr><td>reach the end, minimum jumps</td><td>Greedy farthest reach</td><td><a href="#c14">14</a></td></tr>
+    <tr><td>prefix, starts with, dictionary of words, wildcard</td><td>Trie</td><td><a href="#c15">15</a></td></tr>
+    <tr><td>appears twice except one, without + or −, bits</td><td>XOR and bit tricks</td><td><a href="#c16">16</a></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Step 3: the input's shape</h3>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Input</th><th>First things to try</th></tr></thead>
+    <tbody>
+    <tr><td>Sorted array</td><td>Binary search, two pointers</td></tr>
+    <tr><td>Unsorted array</td><td>Hashing; or sort first (O(n log n)) to unlock two pointers / greedy</td></tr>
+    <tr><td>String</td><td><code>Array(s)</code>, then sliding window, counts, two pointers, DP</td></tr>
+    <tr><td>Linked list</td><td>Dummy head, fast/slow, reverse in place</td></tr>
+    <tr><td>Tree</td><td>DFS recursion (what do children return?), BFS for levels</td></tr>
+    <tr><td>Grid</td><td>BFS/DFS with a directions array; DP if moves only go right/down</td></tr>
+    <tr><td>Edges / pairs</td><td>Build an adjacency list; topo sort or union-find</td></tr>
+    <tr><td>Intervals</td><td>Sort by start or end</td></tr>
+    <tr><td>Stream of numbers</td><td>Heap(s), running aggregates</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Operation costs in Swift</h3>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Structure</th><th>Fast</th><th>Slow</th></tr></thead>
+    <tbody>
+    <tr><td><code>Array</code></td><td>index, append, removeLast: O(1)</td><td>insert/remove at front, contains: O(n)</td></tr>
+    <tr><td><code>Set</code> / <code>Dictionary</code></td><td>insert, remove, lookup: O(1) avg</td><td>ordered iteration needs a sort</td></tr>
+    <tr><td><code>String</code></td><td>iterate, append</td><td><code>count</code> and indexing: O(n); convert to an array</td></tr>
+    <tr><td>Queue (Ch. 5)</td><td>enqueue, dequeue: O(1)</td><td>—</td></tr>
+    <tr><td>Heap (Ch. 10)</td><td>peek O(1); push, pop O(log n)</td><td>search or remove arbitrary: O(n)</td></tr>
+    <tr><td>Trie (Ch. 15)</td><td>insert, search, prefix: O(L)</td><td>memory heavy</td></tr>
+    <tr><td>Union-Find (Ch. 11)</td><td>find, union: ≈ O(1) amortized</td><td>can't split sets</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>How to work any problem (interview loop)</h3>
+  <ol class="steps">
+    <li><b>Clarify.</b> Input sizes, ranges, duplicates, negatives, empty input, what to return.</li>
+    <li><b>Examples.</b> Walk one normal case and one edge case by hand.</li>
+    <li><b>Brute force.</b> Say it and its complexity out loud.</li>
+    <li><b>Find the bottleneck.</b> Which repeated work can a pattern above remove?</li>
+    <li><b>Code the template.</b> Name variables clearly; keep helpers nested.</li>
+    <li><b>Test.</b> Trace your examples through the code, then the edge cases.</li>
+    <li><b>State complexity.</b> Time and space, including the recursion stack.</li>
+  </ol>
+
+  <div class="box warn"><b>Edge-case checklist:</b> empty input · one element · all equal · negatives and zero · already sorted or reverse sorted · duplicates · k = 0 or k ≥ n · disconnected graph or cycles · integer overflow · very deep recursion · non-ASCII strings.</div>
+  <div class="box tip"><b>Stuck?</b> Ask: could sorting help? Could a dictionary remove an inner loop? Is there monotonic structure to binary search? Can I define a smaller subproblem (DP)? Is it secretly a graph?</div>
+</section>
+
+<!-- ================= PASTE KIT ================= -->
+<section class="page chapter" id="kit">
+  <h2><span class="num">★</span>Paste Kit</h2>
+  <p class="lede">Everything Swift's standard library is missing, in one block. Keep it in a snippet file; type it from memory once a week until you don't need it.</p>
+<script type="text/swift">
+// ---------- Queue: O(1) dequeue ----------
+struct Queue<T> {
+    private var items: [T] = [], head = 0
+    var isEmpty: Bool { head >= items.count }
+    var count: Int { items.count - head }
+    mutating func enqueue(_ x: T) { items.append(x) }
+    mutating func dequeue() -> T? {
+        guard head < items.count else { return nil }
+        let x = items[head]; head += 1
+        if head > 64 && head * 2 > items.count { items.removeFirst(head); head = 0 }
+        return x
+    }
+}
+
+// ---------- Heap: Heap<Int>(sort: <) is a min-heap ----------
+struct Heap<T> {
+    private var items: [T] = []
+    private let areSorted: (T, T) -> Bool
+    init(sort: @escaping (T, T) -> Bool) { areSorted = sort }
+    var isEmpty: Bool { items.isEmpty }
+    var count: Int { items.count }
+    func peek() -> T? { items.first }
+    mutating func push(_ x: T) {
+        items.append(x)
+        var c = items.count - 1
+        while c > 0 {
+            let p = (c - 1) / 2
+            guard areSorted(items[c], items[p]) else { break }
+            items.swapAt(c, p); c = p
+        }
+    }
+    mutating func pop() -> T? {
+        guard !items.isEmpty else { return nil }
+        items.swapAt(0, items.count - 1)
+        let top = items.removeLast()
+        var p = 0
+        while true {
+            let l = 2 * p + 1, r = l + 1
+            var b = p
+            if l < items.count && areSorted(items[l], items[b]) { b = l }
+            if r < items.count && areSorted(items[r], items[b]) { b = r }
+            if b == p { break }
+            items.swapAt(p, b); p = b
+        }
+        return top
+    }
+}
+
+// ---------- Union-Find ----------
+struct UnionFind {
+    private var parent: [Int], rank: [Int]
+    init(_ n: Int) { parent = Array(0..<n); rank = Array(repeating: 0, count: n) }
+    mutating func find(_ x: Int) -> Int {
+        if parent[x] != x { parent[x] = find(parent[x]) }
+        return parent[x]
+    }
+    @discardableResult
+    mutating func union(_ a: Int, _ b: Int) -> Bool {
+        let ra = find(a), rb = find(b)
+        if ra == rb { return false }
+        if rank[ra] < rank[rb] { parent[ra] = rb }
+        else if rank[ra] > rank[rb] { parent[rb] = ra }
+        else { parent[rb] = ra; rank[ra] += 1 }
+        return true
+    }
+}
+
+// ---------- Trie ----------
+final class TrieNode { var children: [Character: TrieNode] = [:]; var isEnd = false }
+
+// ---------- Binary search: first index with a[i] >= target ----------
+func lowerBound(_ a: [Int], _ target: Int) -> Int {
+    var lo = 0, hi = a.count
+    while lo < hi {
+        let mid = lo + (hi - lo) / 2
+        if a[mid] < target { lo = mid + 1 } else { hi = mid }
+    }
+    return lo
+}
+
+// ---------- Grid helpers ----------
+let dirs = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+struct Point: Hashable { let r: Int; let c: Int }
+// inside a function: guard nr >= 0, nr < R, nc >= 0, nc < C else { continue }
+</script>
+</section>
+
+<!-- ================= TRACKER ================= -->
+<section class="page chapter" id="tracker">
+  <h2><span class="num">★</span>Problem Tracker</h2>
+  <p class="lede">Every problem in this handbook in one list: the Blind 75 plus extras from Striver's SDE sheet and similar lists. Ticks here and in the chapters stay in sync.</p>
+  <div class="chbars" id="chBars"></div>
+  <div class="filters" id="trackerFilters">
+    <input type="search" id="fq" placeholder="Search problems or hints" aria-label="Search problems">
+    <select id="fl" aria-label="List"><option value="">All lists</option><option value="B">Blind 75</option><option value="S">Extras</option></select>
+    <select id="fc" aria-label="Topic"><option value="">All topics</option></select>
+    <select id="fd" aria-label="Difficulty"><option value="">Any difficulty</option><option value="E">Easy</option><option value="M">Medium</option><option value="H">Hard</option></select>
+    <label><input type="checkbox" id="fu"> Unsolved only</label>
+  </div>
+  <div id="trackerTable"></div>
+  <p class="sans" style="font-size:14px;color:var(--muted)">"Premium" problems need LeetCode Premium; free versions exist on NeetCode and LintCode.</p>
+</section>
+
+<!-- ================= PLAN ================= -->
+<section class="page chapter" id="plan">
+  <h2><span class="num">★</span>The 10-Week Plan</h2>
+  <p class="lede">About an hour a day. Do one to three problems a day, and re-solve old ones from memory every weekend.</p>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Week</th><th>Chapters</th><th>Goal</th></tr></thead>
+    <tbody>
+    <tr><td>1</td><td>1, 2</td><td>Swift fluency: 10–15 easy problems, the translation table, string handling</td></tr>
+    <tr><td>2</td><td>3</td><td>Two pointers, sliding window and prefix sums without looking anything up</td></tr>
+    <tr><td>3</td><td>4, 5</td><td>Dictionary and Set patterns; stack, monotonic stack, Queue struct</td></tr>
+    <tr><td>4</td><td>6, 7</td><td>Linked lists, LRU cache; merge sort, quicksort and quickselect from memory</td></tr>
+    <tr><td>5</td><td>8, 9</td><td>Binary search template and "search on the answer"; tree DFS</td></tr>
+    <tr><td>6</td><td>9, 10</td><td>Tree BFS, BST problems; Heap struct from memory, two heaps</td></tr>
+    <tr><td>7</td><td>11</td><td>Graph BFS/DFS, grids, topological sort, union-find, Dijkstra</td></tr>
+    <tr><td>8</td><td>12, 16</td><td>Backtracking template on six or more problems; bit tricks</td></tr>
+    <tr><td>9</td><td>13</td><td>1D DP, then knapsack, then 2D DP on strings</td></tr>
+    <tr><td>10</td><td>14, 15, cheat sheet</td><td>Greedy, intervals, tries; timed mixed review using the cheat sheet</td></tr>
+    </tbody>
+  </table></div>
+  <h3>How to practise well</h3>
+  <ol>
+    <li>Give each problem 20–30 minutes before you open the hint.</li>
+    <li>If you're still stuck, watch only the idea (NeetCode or Striver explain it well), then write the Swift code yourself.</li>
+    <li>For each solution, write one line: its pattern, plus time and space complexity.</li>
+    <li>Re-solve a problem a week later without notes. If you can't, untick it.</li>
+    <li>After week 6, do one timed session a week: two unseen mediums in 45 minutes.</li>
+  </ol>
+  <h3>Free resources</h3>
+  <ul>
+    <li><a href="https://github.com/kodecocodes/swift-algorithm-club">Swift Algorithm Club</a>: explanations and Swift implementations, linked from every chapter.</li>
+    <li><a href="https://docs.swift.org/swift-book/">The Swift Programming Language</a> (docs.swift.org).</li>
+    <li><a href="https://neetcode.io/roadmap">NeetCode roadmap</a>: video explanations for the Blind 75 and NeetCode 150.</li>
+    <li><a href="https://takeuforward.org/">takeuforward.org</a>: Striver's SDE Sheet and A2Z DSA sheet, with explanations.</li>
+    <li><a href="https://leetcode.com/problemset/">LeetCode</a>: choose Swift as the language.</li>
+  </ul>
+</section>
+
+<footer>Swift DSA handbook · Code examples are written for Swift 5.9+ and LeetCode's Swift environment.</footer>
+
+<script>
+{
+  // ---------- Problem data: [slug, title, difficulty, chapter, list (B = Blind 75, S = extra), hint, premium] ----------
+  const P = [
+    // c1: Swift warm-ups
+    ['fizz-buzz','Fizz Buzz','E','c1','S','Loop 1...n; check % 15 first. Practise String(i) and arrays.'],
+    ['reverse-string','Reverse String','E','c1','S','Two pointers swapping in place with swapAt; the input is [Character] and inout.'],
+    ['running-sum-of-1d-array','Running Sum of 1d Array','E','c1','S','One pass: a[i] += a[i - 1]. Warm-up for prefix sums.'],
+    ['length-of-last-word','Length of Last Word','E','c1','S','Walk from the end: skip spaces, then count letters. Or split(separator:).last.'],
+    ['roman-to-integer','Roman to Integer','E','c1','S','Dictionary of symbol values; subtract when a smaller value precedes a larger one.'],
+    // c3
+    ['best-time-to-buy-and-sell-stock','Best Time to Buy and Sell Stock','E','c3','B','Track the minimum price so far; profit = price − minimum.'],
+    ['product-of-array-except-self','Product of Array Except Self','M','c3','B','Prefix products in a left pass, suffix products in a right pass. No division.'],
+    ['3sum','3Sum','M','c3','B','Sort, fix i, two pointers on the rest; skip equal neighbours to avoid duplicates.'],
+    ['container-with-most-water','Container With Most Water','M','c3','B','Two pointers at the ends; always move the shorter wall inward.'],
+    ['valid-palindrome','Valid Palindrome','E','c3','B','Filter to alphanumerics, lowercase, two pointers.'],
+    ['longest-substring-without-repeating-characters','Longest Substring Without Repeating Characters','M','c3','B','Sliding window with a last-seen index; jump left past the repeat.'],
+    ['longest-repeating-character-replacement','Longest Repeating Character Replacement','M','c3','B','Window is valid while length − maxFreq ≤ k.'],
+    ['minimum-window-substring','Minimum Window Substring','H','c3','B','Expand until all needed counts are met, then shrink from the left while still valid.'],
+    ['longest-palindromic-substring','Longest Palindromic Substring','M','c3','B','Expand around 2n − 1 centres.'],
+    ['palindromic-substrings','Palindromic Substrings','M','c3','B','Expand around each centre, counting every successful expansion.'],
+    ['encode-and-decode-strings','Encode and Decode Strings','M','c3','B','Length-prefix each word: "5#hello". Read the length, skip "#", take that many chars.',1],
+    ['set-matrix-zeroes','Set Matrix Zeroes','M','c3','B','Use row 0 and column 0 as markers; remember separately whether they had zeros.'],
+    ['spiral-matrix','Spiral Matrix','M','c3','B','Four boundaries (top, bottom, left, right) shrinking after each side.'],
+    ['rotate-image','Rotate Image','M','c3','B','Transpose, then reverse each row.'],
+    ['two-sum-ii-input-array-is-sorted','Two Sum II: Input Array Is Sorted','M','c3','S','Two pointers: sum too small → left += 1, too big → right −= 1.'],
+    ['sort-colors','Sort Colors','M','c3','S','Dutch national flag: low, mid, high pointers in one pass.'],
+    ['next-permutation','Next Permutation','M','c3','S','From the right, find the first i with a[i] < a[i+1]; swap with the smallest larger value to its right; reverse the suffix.'],
+    ['majority-element','Majority Element','E','c3','S','Boyer–Moore voting: keep a candidate and a count.'],
+    ['merge-sorted-array','Merge Sorted Array','E','c3','S','Fill from the back with three pointers so nothing is overwritten.'],
+    ['remove-duplicates-from-sorted-array','Remove Duplicates from Sorted Array','E','c3','S','Slow write pointer, fast read pointer.'],
+    ['find-the-duplicate-number','Find the Duplicate Number','M','c3','S','Treat values as next-pointers; Floyd cycle detection finds the entrance.'],
+    ['trapping-rain-water','Trapping Rain Water','H','c3','S','Two pointers with leftMax and rightMax; move the side with the smaller max.'],
+    ['permutation-in-string','Permutation in String','M','c3','S','Fixed window of length s1.count; compare 26-slot counts.'],
+    ['4sum','4Sum','M','c3','S','Sort, two nested loops, two pointers inside; skip duplicates at every level.'],
+    ['pascals-triangle','Pascal\'s Triangle','E','c3','S','Each row starts and ends with 1; inner = sum of the two above.'],
+    // c4
+    ['two-sum','Two Sum','E','c4','B','Dictionary value → index; check target − x before inserting x.'],
+    ['contains-duplicate','Contains Duplicate','E','c4','B','Set; return true when insert reports it was already there.'],
+    ['valid-anagram','Valid Anagram','E','c4','B','26-slot counts: +1 for s, −1 for t, all zero at the end.'],
+    ['group-anagrams','Group Anagrams','M','c4','B','Key = sorted string (or a 26-count array); Dictionary(grouping:by:).'],
+    ['longest-consecutive-sequence','Longest Consecutive Sequence','M','c4','B','Set; only count upward from numbers whose n − 1 is missing.'],
+    ['subarray-sum-equals-k','Subarray Sum Equals K','M','c4','S','Prefix sum; add count[sum − k]; seed with [0: 1].'],
+    ['valid-sudoku','Valid Sudoku','M','c4','S','Sets per row, column and box; box index = (r / 3) * 3 + c / 3.'],
+    ['isomorphic-strings','Isomorphic Strings','E','c4','S','Two dictionaries mapping each direction; any conflict → false.'],
+    ['longest-common-prefix','Longest Common Prefix','E','c4','S','Compare character by character against the first word, or sort and compare first and last.'],
+    // c5
+    ['valid-parentheses','Valid Parentheses','E','c5','B','Stack of openers; a closer must match the top.'],
+    ['min-stack','Min Stack','M','c5','S','Push (value, minSoFar) pairs.'],
+    ['evaluate-reverse-polish-notation','Evaluate Reverse Polish Notation','M','c5','S','Stack of numbers; on an operator pop b then a, push a op b. Division truncates toward zero, as Swift does.'],
+    ['daily-temperatures','Daily Temperatures','M','c5','S','Monotonic decreasing stack of indices; answer = i − popped index.'],
+    ['next-greater-element-i','Next Greater Element I','E','c5','S','Monotonic stack over nums2, store next-greater in a dictionary.'],
+    ['car-fleet','Car Fleet','M','c5','S','Sort by position descending; compute arrival times; a new fleet starts when time exceeds the stack top.'],
+    ['online-stock-span','Online Stock Span','M','c5','S','Stack of (price, span); pop while top price ≤ today and add spans.'],
+    ['largest-rectangle-in-histogram','Largest Rectangle in Histogram','H','c5','S','Increasing stack; on pop, width runs from the new top + 1 to i − 1.'],
+    ['implement-queue-using-stacks','Implement Queue using Stacks','E','c5','S','In-stack and out-stack; move everything only when out is empty.'],
+    ['sliding-window-maximum','Sliding Window Maximum','H','c5','S','Monotonic deque of indices with decreasing values.'],
+    // c6
+    ['reverse-linked-list','Reverse Linked List','E','c6','B','prev, cur, next: save next, flip the arrow, advance.'],
+    ['linked-list-cycle','Linked List Cycle','E','c6','B','Fast and slow pointers; they meet iff there is a cycle.'],
+    ['merge-two-sorted-lists','Merge Two Sorted Lists','E','c6','B','Dummy head and a tail pointer; attach the leftover list at the end.'],
+    ['remove-nth-node-from-end-of-list','Remove Nth Node From End of List','M','c6','B','Dummy; move fast n + 1 ahead, then both until fast is nil.'],
+    ['reorder-list','Reorder List','M','c6','B','Find the middle, reverse the second half, merge alternately.'],
+    ['middle-of-the-linked-list','Middle of the Linked List','E','c6','S','Slow moves 1, fast moves 2.'],
+    ['linked-list-cycle-ii','Linked List Cycle II','M','c6','S','After they meet, reset one pointer to head; step both by 1 to the entrance.'],
+    ['intersection-of-two-linked-lists','Intersection of Two Linked Lists','E','c6','S','Two pointers; when one ends, jump to the other list\'s head. They meet at the intersection or at nil.'],
+    ['palindrome-linked-list','Palindrome Linked List','E','c6','S','Reverse the second half and compare with the first.'],
+    ['add-two-numbers','Add Two Numbers','M','c6','S','Walk both lists with a carry; dummy head.'],
+    ['copy-list-with-random-pointer','Copy List with Random Pointer','M','c6','S','Dictionary old node → new node (use ObjectIdentifier as the key), then wire next and random.'],
+    ['rotate-list','Rotate List','M','c6','S','Make it a ring, then cut at n − k % n.'],
+    ['lru-cache','LRU Cache','M','c6','S','Dictionary key → node, plus a doubly linked list with sentinels.'],
+    // c7
+    ['sort-an-array','Sort an Array','M','c7','S','Write merge sort; quicksort with a fixed pivot times out on sorted input.'],
+    ['largest-number','Largest Number','M','c7','S','Sort strings by a + b > b + a; handle the all-zeros case.'],
+    // c8
+    ['find-minimum-in-rotated-sorted-array','Find Minimum in Rotated Sorted Array','M','c8','B','If a[mid] > a[hi], the minimum is to the right; else hi = mid.'],
+    ['search-in-rotated-sorted-array','Search in Rotated Sorted Array','M','c8','B','One half is always sorted; check whether target lies inside it.'],
+    ['binary-search','Binary Search','E','c8','S','lo <= hi exact-match template.'],
+    ['search-a-2d-matrix','Search a 2D Matrix','M','c8','S','Treat as a sorted 1D array: index i → (i / C, i % C).'],
+    ['koko-eating-bananas','Koko Eating Bananas','M','c8','S','Binary search speed in 1...max(piles); hours = Σ ceil(p / k).'],
+    ['capacity-to-ship-packages-within-d-days','Capacity To Ship Packages Within D Days','M','c8','S','Binary search capacity between max(weights) and sum(weights).'],
+    ['time-based-key-value-store','Time Based Key-Value Store','M','c8','S','Dictionary key → [(time, value)] appended in order; binary search for the last time ≤ t.'],
+    ['single-element-in-a-sorted-array','Single Element in a Sorted Array','M','c8','S','Make mid even; if a[mid] == a[mid + 1], the single is to the right.'],
+    ['split-array-largest-sum','Split Array Largest Sum','H','c8','S','Binary search the answer; greedily count pieces needed for a max sum.'],
+    ['median-of-two-sorted-arrays','Median of Two Sorted Arrays','H','c8','S','Binary search a partition of the smaller array so left halves ≤ right halves.'],
+    // c9
+    ['maximum-depth-of-binary-tree','Maximum Depth of Binary Tree','E','c9','B','1 + max(depth(left), depth(right)).'],
+    ['same-tree','Same Tree','E','c9','B','Both nil → true; one nil or different values → false; recurse on both sides.'],
+    ['invert-binary-tree','Invert Binary Tree','E','c9','B','Swap children, recurse.'],
+    ['binary-tree-maximum-path-sum','Binary Tree Maximum Path Sum','H','c9','B','Return the best one-sided gain; record left + right + val in a global; drop negative gains.'],
+    ['binary-tree-level-order-traversal','Binary Tree Level Order Traversal','M','c9','B','BFS one level at a time.'],
+    ['serialize-and-deserialize-binary-tree','Serialize and Deserialize Binary Tree','H','c9','B','Pre-order with "#" for nil, joined by commas; rebuild recursively with a shared index.'],
+    ['subtree-of-another-tree','Subtree of Another Tree','E','c9','B','At every node, run Same Tree against the subRoot.'],
+    ['construct-binary-tree-from-preorder-and-inorder-traversal','Construct Binary Tree from Preorder and Inorder Traversal','M','c9','B','preorder gives the root; its inorder index splits left and right. Store inorder positions in a dictionary.'],
+    ['validate-binary-search-tree','Validate Binary Search Tree','M','c9','B','Pass (lo, hi) bounds down.'],
+    ['kth-smallest-element-in-a-bst','Kth Smallest Element in a BST','M','c9','B','In-order traversal, stop at the k-th node.'],
+    ['lowest-common-ancestor-of-a-binary-search-tree','Lowest Common Ancestor of a BST','M','c9','B','Walk down: both smaller → left, both larger → right, otherwise here.'],
+    ['diameter-of-binary-tree','Diameter of Binary Tree','E','c9','S','Height recursion; record left + right heights in a global.'],
+    ['balanced-binary-tree','Balanced Binary Tree','E','c9','S','Return height, or −1 as soon as any subtree is unbalanced.'],
+    ['symmetric-tree','Symmetric Tree','E','c9','S','Mirror check: (a.left, b.right) and (a.right, b.left).'],
+    ['binary-tree-inorder-traversal','Binary Tree Inorder Traversal','E','c9','S','Do it iteratively: push lefts, pop, go right.'],
+    ['binary-tree-right-side-view','Binary Tree Right Side View','M','c9','S','BFS; take the last node of each level.'],
+    ['binary-tree-zigzag-level-order-traversal','Binary Tree Zigzag Level Order Traversal','M','c9','S','Level-order BFS; reverse every other level.'],
+    ['lowest-common-ancestor-of-a-binary-tree','Lowest Common Ancestor of a Binary Tree','M','c9','S','Return the node if it is p or q; if both sides return non-nil, this is the LCA.'],
+    ['count-good-nodes-in-binary-tree','Count Good Nodes in Binary Tree','M','c9','S','Pass the max on the path down; count nodes ≥ it.'],
+    ['maximum-width-of-binary-tree','Maximum Width of Binary Tree','M','c9','S','BFS with positions 2i and 2i + 1; subtract the level\'s first position to avoid overflow.'],
+    ['flatten-binary-tree-to-linked-list','Flatten Binary Tree to Linked List','M','c9','S','For each node, splice its left subtree between it and its right child.'],
+    // c10
+    ['top-k-frequent-elements','Top K Frequent Elements','M','c10','B','Count, then bucket by frequency (O(n)) or a min-heap of size k.'],
+    ['find-median-from-data-stream','Find Median from Data Stream','H','c10','B','Max-heap for the lower half, min-heap for the upper; keep sizes within 1.'],
+    ['merge-k-sorted-lists','Merge k Sorted Lists','H','c10','B','Min-heap of list heads; or merge lists in pairs (divide and conquer).'],
+    ['kth-largest-element-in-an-array','Kth Largest Element in an Array','M','c10','S','Min-heap of size k, or quickselect.'],
+    ['kth-largest-element-in-a-stream','Kth Largest Element in a Stream','E','c10','S','Keep a min-heap of size k; the top is the answer.'],
+    ['last-stone-weight','Last Stone Weight','E','c10','S','Max-heap; pop two, push the difference if non-zero.'],
+    ['k-closest-points-to-origin','K Closest Points to Origin','M','c10','S','Max-heap of size k keyed by x² + y² (no sqrt needed).'],
+    ['task-scheduler','Task Scheduler','M','c10','S','Formula: max(tasks, (maxFreq − 1) × (n + 1) + countOfMaxFreq). Or simulate with a heap.'],
+    // c11
+    ['number-of-islands','Number of Islands','M','c11','B','For each unvisited "1", flood-fill it and count.'],
+    ['clone-graph','Clone Graph','M','c11','B','DFS with a dictionary old → new (key by node val or ObjectIdentifier).'],
+    ['pacific-atlantic-water-flow','Pacific Atlantic Water Flow','M','c11','B','Reverse the flow: DFS uphill from each ocean\'s border; answer is the intersection.'],
+    ['course-schedule','Course Schedule','M','c11','B','Topological sort; if not every course is output, there is a cycle.'],
+    ['number-of-connected-components-in-an-undirected-graph','Number of Connected Components in an Undirected Graph','M','c11','B','Union-find: start with n components, subtract 1 per successful union.',1],
+    ['graph-valid-tree','Graph Valid Tree','M','c11','B','Exactly n − 1 edges and no union fails.',1],
+    ['alien-dictionary','Alien Dictionary','H','c11','B','First differing char of adjacent words gives an edge; topo sort. A longer word before its own prefix is invalid.',1],
+    ['rotting-oranges','Rotting Oranges','M','c11','S','Multi-source BFS from every rotten orange; count levels.'],
+    ['number-of-provinces','Number of Provinces','M','c11','S','DFS or union-find over the adjacency matrix.'],
+    ['is-graph-bipartite','Is Graph Bipartite?','M','c11','S','BFS colouring with 0/1; a neighbour with the same colour → false. Check every component.'],
+    ['surrounded-regions','Surrounded Regions','M','c11','S','Mark "O"s connected to the border first; flip the rest.'],
+    ['course-schedule-ii','Course Schedule II','M','c11','S','Return Kahn\'s order, or [] if there is a cycle.'],
+    ['redundant-connection','Redundant Connection','M','c11','S','Union-find; the first edge whose union fails is the answer.'],
+    ['network-delay-time','Network Delay Time','M','c11','S','Dijkstra from k; answer is the max distance, −1 if any is unreachable.'],
+    ['cheapest-flights-within-k-stops','Cheapest Flights Within K Stops','M','c11','S','Bellman-Ford for k + 1 rounds, relaxing from a copy of the previous round.'],
+    ['min-cost-to-connect-all-points','Min Cost to Connect All Points','M','c11','S','MST: Prim with a heap, or Kruskal over all pairs sorted by distance.'],
+    ['word-ladder','Word Ladder','H','c11','S','BFS over words; neighbours via wildcard patterns like "h*t".'],
+    // c12
+    ['word-search','Word Search','M','c12','B','DFS from each cell; mark visited, explore 4 directions, unmark on return.'],
+    ['subsets','Subsets','M','c12','S','Record the current set at every call; loop from start, recurse with i + 1.'],
+    ['subsets-ii','Subsets II','M','c12','S','Sort; skip nums[i] == nums[i − 1] when i > start.'],
+    ['permutations','Permutations','M','c12','S','used[] array; recurse until current.count == n.'],
+    ['combination-sum','Combination Sum','M','c12','S','Recurse with i (not i + 1) to allow reuse; stop when remain < 0.'],
+    ['combination-sum-ii','Combination Sum II','M','c12','S','Sort, recurse with i + 1, skip duplicates at the same depth.'],
+    ['generate-parentheses','Generate Parentheses','M','c12','S','Add "(" while open < n; add ")" while close < open.'],
+    ['letter-combinations-of-a-phone-number','Letter Combinations of a Phone Number','M','c12','S','Map digit → letters; one recursion level per digit.'],
+    ['palindrome-partitioning','Palindrome Partitioning','M','c12','S','At each start, try every end that makes a palindrome, recurse on the rest.'],
+    ['n-queens','N-Queens','H','c12','S','Place one queen per row; sets for columns, r − c and r + c.'],
+    ['sudoku-solver','Sudoku Solver','H','c12','S','Find an empty cell, try 1–9 that fit the row, column and box sets, backtrack on failure.'],
+    ['powx-n','Pow(x, n)','M','c12','S','Halve the exponent: x^n = (x^(n/2))², times x if n is odd; handle negative n.'],
+    // c13
+    ['climbing-stairs','Climbing Stairs','E','c13','B','Fibonacci: ways(n) = ways(n − 1) + ways(n − 2).'],
+    ['coin-change','Coin Change','M','c13','B','dp[a] = min(dp[a − c] + 1) over coins; amount + 1 means impossible.'],
+    ['longest-increasing-subsequence','Longest Increasing Subsequence','M','c13','B','O(n²) dp[i] over j < i, or O(n log n) with tails + lowerBound.'],
+    ['longest-common-subsequence','Longest Common Subsequence','M','c13','B','dp[i+1][j+1] = match ? dp[i][j] + 1 : max(up, left).'],
+    ['word-break','Word Break','M','c13','B','dp[i] true if some dp[j] is true and s[j..<i] is a word.'],
+    ['combination-sum-iv','Combination Sum IV','M','c13','B','Order matters: target in the outer loop, numbers inner; dp[t] += dp[t − n].'],
+    ['house-robber','House Robber','M','c13','B','cur = max(cur, prev + n).'],
+    ['house-robber-ii','House Robber II','M','c13','B','Circle: max(rob without the last house, rob without the first).'],
+    ['decode-ways','Decode Ways','M','c13','B','Add dp[i − 1] if the digit is 1–9, dp[i − 2] if the two digits are 10–26.'],
+    ['unique-paths','Unique Paths','M','c13','B','dp[r][c] = up + left; one row is enough.'],
+    ['maximum-product-subarray','Maximum Product Subarray','M','c13','B','Track max and min ending here; a negative number swaps them.'],
+    ['min-cost-climbing-stairs','Min Cost Climbing Stairs','E','c13','S','dp[i] = cost[i] + min(dp[i − 1], dp[i − 2]).'],
+    ['partition-equal-subset-sum','Partition Equal Subset Sum','M','c13','S','0/1 knapsack to sum / 2; loop the target backwards.'],
+    ['target-sum','Target Sum','M','c13','S','Count subsets summing to (total + target) / 2; or memo on (i, sum).'],
+    ['minimum-path-sum','Minimum Path Sum','M','c13','S','dp[r][c] = grid[r][c] + min(up, left).'],
+    ['unique-paths-ii','Unique Paths II','M','c13','S','Same as Unique Paths, but obstacle cells are 0.'],
+    ['triangle','Triangle','M','c13','S','Bottom-up: each cell += min of the two below.'],
+    ['edit-distance','Edit Distance','M','c13','S','Match → dp[i][j]; else 1 + min(replace, delete, insert).'],
+    ['longest-palindromic-subsequence','Longest Palindromic Subsequence','M','c13','S','LCS of s and reversed s, or interval DP on (l, r).'],
+    ['best-time-to-buy-and-sell-stock-with-cooldown','Best Time to Buy and Sell Stock with Cooldown','M','c13','S','States: holding, just sold, resting; transition each day.'],
+    ['distinct-subsequences','Distinct Subsequences','H','c13','S','dp[i][j] = dp[i−1][j] + (match ? dp[i−1][j−1] : 0). Use &+ or wider counts.'],
+    ['burst-balloons','Burst Balloons','H','c13','S','Interval DP: choose the LAST balloon to burst in (l, r).'],
+    // c14
+    ['maximum-subarray','Maximum Subarray','M','c14','B','Kadane: cur = max(n, cur + n).'],
+    ['jump-game','Jump Game','M','c14','B','Track the farthest reachable index; fail if i passes it.'],
+    ['insert-interval','Insert Interval','M','c14','B','Add intervals ending before the new one, merge the overlapping ones, add the rest.'],
+    ['merge-intervals','Merge Intervals','M','c14','B','Sort by start; extend the last merged interval or append.'],
+    ['non-overlapping-intervals','Non-overlapping Intervals','M','c14','B','Sort by end; keep the earliest-finishing, count the rest.'],
+    ['meeting-rooms','Meeting Rooms','E','c14','B','Sort by start; any start < previous end → false.',1],
+    ['meeting-rooms-ii','Meeting Rooms II','M','c14','B','Sorted starts and ends sweep, or a min-heap of end times.',1],
+    ['jump-game-ii','Jump Game II','M','c14','S','BFS-like levels: jump when i reaches the current level\'s end.'],
+    ['gas-station','Gas Station','M','c14','S','If total ≥ 0 a start exists; reset start to i + 1 whenever the tank goes negative.'],
+    ['hand-of-straights','Hand of Straights','M','c14','S','Count cards; from the smallest, consume runs of groupSize.'],
+    ['partition-labels','Partition Labels','M','c14','S','Record each letter\'s last index; cut when i reaches the running max.'],
+    ['minimum-number-of-arrows-to-burst-balloons','Minimum Number of Arrows to Burst Balloons','M','c14','S','Sort by end; shoot at the end; skip balloons that start ≤ it.'],
+    ['best-time-to-buy-and-sell-stock-ii','Best Time to Buy and Sell Stock II','M','c14','S','Sum every positive day-to-day difference.'],
+    // c15
+    ['implement-trie-prefix-tree','Implement Trie (Prefix Tree)','M','c15','B','Node with children and isEnd; insert, search and startsWith walk the same path.'],
+    ['design-add-and-search-words-data-structure','Design Add and Search Words Data Structure','M','c15','B','Trie; on "." DFS into every child.'],
+    ['word-search-ii','Word Search II','H','c15','B','Build a trie of words; DFS the grid following trie edges; remove found words to prune.'],
+    ['replace-words','Replace Words','M','c15','S','Trie of roots; for each word walk until the first isEnd.'],
+    // c16
+    ['sum-of-two-integers','Sum of Two Integers','M','c16','B','XOR adds without carry; (a & b) << 1 is the carry; loop until carry is 0.'],
+    ['number-of-1-bits','Number of 1 Bits','E','c16','B','n &= n − 1 clears the lowest set bit; count iterations.'],
+    ['counting-bits','Counting Bits','E','c16','B','bits[i] = bits[i >> 1] + (i & 1).'],
+    ['missing-number','Missing Number','E','c16','B','XOR all indices 0...n with all values; or n(n+1)/2 − sum.'],
+    ['reverse-bits','Reverse Bits','E','c16','B','32 times: res = res << 1 | n & 1; n >>= 1.'],
+    ['single-number','Single Number','E','c16','S','XOR everything; pairs cancel.'],
+    ['power-of-two','Power of Two','E','c16','S','n > 0 && n & (n − 1) == 0.'],
+  ];
+  const CH = { c1:'Swift for DSA', c3:'Arrays & strings', c4:'Hashing', c5:'Stacks & queues', c6:'Linked lists', c7:'Sorting', c8:'Binary search', c9:'Trees', c10:'Heaps', c11:'Graphs', c12:'Backtracking', c13:'Dynamic programming', c14:'Greedy & intervals', c15:'Tries', c16:'Bits' };
+  const DN = { E: 'Easy', M: 'Medium', H: 'Hard' };
+  const KEY = 'swiftdsa.done.v1';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  let done = new Set();
+  try { done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch (e) {} };
+
+  const row = p => {
+    const [slug, title, d, , list, hint, prem] = p;
+    const on = done.has(slug);
+    return `<div class="pr${on ? ' done' : ''}" data-id="${esc(slug)}">
+      <input type="checkbox" data-id="${esc(slug)}" aria-label="Solved: ${esc(title)}"${on ? ' checked' : ''}>
+      <a href="https://leetcode.com/problems/${esc(slug)}/" target="_blank" rel="noopener">${esc(title)}</a>
+      <span class="chips">${list === 'B' ? '<span class="chip B">Blind 75</span>' : '<span class="chip">Extra</span>'}<span class="chip ${d}">${DN[d]}</span>${prem ? '<span class="chip P">Premium</span>' : ''}</span>
+      <details><summary>Hint</summary>${esc(hint)}</details>
+    </div>`;
+  };
+
+  // ---------- Chapter practice blocks ----------
+  const renderChapters = () => {
+    document.querySelectorAll('.probs[data-ch]').forEach(box => {
+      const ch = box.dataset.ch;
+      const list = P.filter(p => p[3] === ch).sort((a, b) => (a[4] === b[4] ? 0 : a[4] === 'B' ? -1 : 1));
+      if (!list.length) { box.remove(); return; }
+      const n = list.filter(p => done.has(p[0])).length;
+      box.innerHTML = `<h4>Practice: Blind 75 first, then extras <span>${n}/${list.length} solved</span></h4>` + list.map(row).join('');
+    });
+  };
+
+  // ---------- Tracker ----------
+  const fc = document.getElementById('fc');
+  fc.innerHTML += Object.entries(CH).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
+  const renderTracker = () => {
+    const q = document.getElementById('fq').value.trim().toLowerCase();
+    const l = document.getElementById('fl').value, c = fc.value, d = document.getElementById('fd').value;
+    const u = document.getElementById('fu').checked;
+    const list = P.filter(p => (!l || p[4] === l) && (!c || p[3] === c) && (!d || p[2] === d) && (!u || !done.has(p[0]))
+      && (!q || (p[1] + ' ' + p[5]).toLowerCase().includes(q)));
+    const groups = Object.keys(CH).map(k => [k, list.filter(p => p[3] === k)]).filter(g => g[1].length);
+    document.getElementById('trackerTable').innerHTML = groups.length
+      ? groups.map(([k, ps]) => `<h4 style="margin-top:22px"><a href="#${k}" style="color:var(--ink)">${esc(CH[k])}</a></h4>` + ps.map(row).join('')).join('')
+      : '<p class="empty">No problems match these filters.</p>';
+  };
+
+  const renderStats = () => {
+    const b = P.filter(p => p[4] === 'B'), s = P.filter(p => p[4] === 'S');
+    const bd = b.filter(p => done.has(p[0])).length, sd = s.filter(p => done.has(p[0])).length;
+    document.getElementById('navProg').innerHTML = `Blind 75: <strong>${bd}</strong>/${b.length} · Extras: <strong>${sd}</strong>/${s.length}`;
+    document.getElementById('kB').innerHTML = `${bd}<small>/${b.length}</small>`;
+    document.getElementById('kS').innerHTML = `${sd}<small>/${s.length}</small>`;
+    document.getElementById('mB').style.width = (100 * bd / b.length) + '%';
+    document.getElementById('mS').style.width = (100 * sd / s.length) + '%';
+    document.getElementById('chBars').innerHTML = Object.entries(CH).map(([k, v]) => {
+      const ps = P.filter(p => p[3] === k), n = ps.filter(p => done.has(p[0])).length;
+      return `<div class="chbar"><a href="#${k}">${esc(v)}</a><div class="meter"><i style="width:${100 * n / ps.length}%"></i></div><span>${n}/${ps.length}</span></div>`;
+    }).join('');
+  };
+
+  const renderAll = () => { renderChapters(); renderTracker(); renderStats(); };
+  renderAll();
+
+  document.addEventListener('change', e => {
+    const t = e.target;
+    if (t.matches('.pr input[type=checkbox]')) {
+      const id = t.dataset.id;
+      if (t.checked) done.add(id); else done.delete(id);
+      save();
+      document.querySelectorAll(`.pr[data-id="${CSS.escape(id)}"]`).forEach(r => {
+        r.classList.toggle('done', t.checked);
+        r.querySelector('input').checked = t.checked;
+      });
+      document.querySelectorAll('.probs[data-ch]').forEach(box => {
+        const ps = P.filter(p => p[3] === box.dataset.ch);
+        const sp = box.querySelector('h4 span');
+        if (sp) sp.textContent = `${ps.filter(p => done.has(p[0])).length}/${ps.length} solved`;
+      });
+      renderStats();
+      if (document.getElementById('fu').checked) renderTracker();
+    } else if (t.closest('#trackerFilters')) renderTracker();
+  });
+  document.getElementById('fq').addEventListener('input', renderTracker);
+
+  // ---------- Swift Algorithm Club links ----------
+  const SAC = 'https://github.com/kodecocodes/swift-algorithm-club/';
+  document.querySelectorAll('[data-sac]').forEach(el => {
+    const links = el.dataset.sac.split('|').map(name => {
+      const md = name.endsWith('.markdown');
+      const url = SAC + (md ? 'blob' : 'tree') + '/master/' + encodeURIComponent(name);
+      return `<a href="${url}" target="_blank" rel="noopener">${esc(name.replace('.markdown', ''))}</a>`;
+    });
+    el.insertAdjacentHTML('beforeend', 'Swift Algorithm Club: ' + links.join(' · '));
+  });
+
+  // ---------- Code blocks: highlight + copy ----------
+  const KW = 'func|var|let|if|else|guard|return|for|in|while|where|struct|class|final|private|mutating|inout|init|self|nil|true|false|break|continue|switch|case|default|defer|weak|repeat|import|static';
+  const RX = new RegExp(`(\\/\\/[^\\n]*)|("(?:[^"\\\\\\n]|\\\\.)*")|(@\\w+)|\\b(${KW})\\b|\\b([A-Z]\\w*)\\b|\\b(\\d+)\\b`, 'g');
+  const hl = src => src.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))
+    .replace(RX, (m, c, s, at, k, t, n) => c ? `<span class="c">${c}</span>` : s ? `<span class="s">${s}</span>`
+      : at ? `<span class="k">${at}</span>` : k ? `<span class="k">${k}</span>` : t ? `<span class="t">${t}</span>` : `<span class="n">${n}</span>`);
+  document.querySelectorAll('script[type="text/swift"]').forEach(s => {
+    const text = s.textContent.replace(/^\n/, '').replace(/\s+$/, '');
+    const wrap = document.createElement('div');
+    wrap.className = 'cb';
+    wrap.innerHTML = `<button class="copy" type="button">Copy</button><pre><code>${hl(text)}</code></pre>`;
+    wrap.querySelector('button').addEventListener('click', async ev => {
+      const btn = ev.currentTarget;
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+      catch (e) {
+        const r = document.createRange(); r.selectNodeContents(wrap.querySelector('code'));
+        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        btn.textContent = 'Press ⌘C';
+      }
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    });
+    s.replaceWith(wrap);
+  });
+
+  // ---------- Print: hide inside embedded viewers, open hints when printing ----------
+  const pb = document.getElementById('printBtn');
+  let framed = true;
+  try { framed = window.self !== window.top; } catch (e) {}
+  if (framed) pb.hidden = true;
+  pb.addEventListener('click', () => { try { window.print(); } catch (e) {} });
+  window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => { d.dataset.wasOpen = d.open; d.open = true; }));
+  window.addEventListener('afterprint', () => document.querySelectorAll('details').forEach(d => { d.open = d.dataset.wasOpen === 'true'; }));
+}
+</script>
+</body>
+</html>
