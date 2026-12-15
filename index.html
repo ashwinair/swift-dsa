@@ -132,6 +132,16 @@
   .ltk input { width: 19px; height: 19px; margin: 0; accent-color: var(--accent); cursor: pointer; }
   .lesson.done .ltk { color: var(--e); font-weight: 600; }
   .lesson.done h3 { color: var(--muted); }
+  .ltx { display: none; font: 600 13px var(--sans); color: var(--accent); background: none; border: 1px solid var(--rule); border-radius: 20px; padding: 4px 12px; cursor: pointer; min-height: 30px; }
+  .ltx:hover, .ltx:focus-visible { background: var(--accent-soft); border-color: transparent; }
+  .lesson.done .ltx { display: inline-flex; align-items: center; }
+  @media screen {
+    .lt.lesson.done:not(.open) > :not(h3):not(.lt-meta) { display: none; }
+    .lt.lesson.done:not(.open) { padding-bottom: 8px; }
+    .lt.lesson.done:not(.open) h3 { margin-top: 18px; margin-bottom: 6px; }
+    .lt.lesson.done:not(.open) .lt-meta { margin-bottom: 0; }
+  }
+  .lcx { font: 600 13px var(--sans); color: var(--accent); background: none; border: 0; padding: 0 0 0 12px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   .docs { font: 14.5px var(--sans); color: var(--muted); }
   .ex { background: var(--ex); color: var(--ex-ink); }
   .ex > b:first-child { display: block; margin-bottom: 4px; }
@@ -275,7 +285,7 @@
     main .page { margin: 0 !important; }
     a { color: inherit; text-decoration: none; }
     pre { white-space: pre-wrap; font-size: 8.8pt; }
-    .ask, .askp, .askmenu, .pr input, .lt input, .star, .mydata, .pr .mynote:not(.filled) { display: none !important; }
+    .ask, .askp, .askmenu, .pr input, .lt input, .ltx, .lcx, .star, .mydata, .pr .mynote:not(.filled) { display: none !important; }
     .pr .mynote textarea { border: 0; padding: 0; min-height: 0; resize: none; }
     .pr { grid-template-columns: minmax(0, 1fr) auto; }
     .pr details { grid-column: 1 / 3; }
@@ -6008,14 +6018,41 @@ struct Point: Hashable { let r: Int; let c: Int }
     }).join('');
   };
 
+  // Learned lessons fold down to their title; a button opens them again (not saved).
+  const setOpen = (r, open) => {
+    r.classList.toggle('open', open);
+    const b = r.querySelector('.ltx');
+    b.textContent = open ? 'Hide lesson ▴' : 'Show lesson ▾';
+    b.setAttribute('aria-expanded', open);
+  };
+  document.querySelectorAll('.lt.lesson').forEach(r => {
+    const m = r.querySelector('.lt-meta');
+    m.querySelector('.ltk').insertAdjacentHTML('afterend', '<button type="button" class="ltx" aria-expanded="false">Show lesson ▾</button>');
+  });
+  document.querySelectorAll('.lcount').forEach(c => c.insertAdjacentHTML('beforeend', '<button type="button" class="lcx" hidden></button>'));
   const renderLearn = () => {
-    document.querySelectorAll('.lt').forEach(r => { const on = learn.has(r.dataset.id); r.classList.toggle('done', on); r.querySelector('input').checked = on; });
+    document.querySelectorAll('.lt').forEach(r => { const on = learn.has(r.dataset.id); r.classList.toggle('done', on); r.querySelector('input').checked = on; if (!on) setOpen(r, false); });
     document.querySelectorAll('.lcount').forEach(c => {
-      const ids = [...c.closest('section').querySelectorAll('.lt')].map(x => x.dataset.id);
-      c.querySelector('strong').textContent = ids.filter(i => learn.has(i)).length;
+      const ls = [...c.closest('section').querySelectorAll('.lt')], ids = ls.map(x => x.dataset.id);
+      const dn = ls.filter(x => x.classList.contains('done'));
+      c.querySelector('strong').textContent = dn.length;
       c.querySelector('span').textContent = ids.length;
+      const b = c.querySelector('.lcx'), anyShut = dn.some(x => !x.classList.contains('open'));
+      b.hidden = !dn.length;
+      b.textContent = anyShut ? 'Show learned lessons' : 'Fold learned lessons';
     });
   };
+  document.addEventListener('click', e => {
+    const x = e.target.closest('.ltx, .lcx');
+    if (!x) return;
+    if (x.matches('.ltx')) { const r = x.closest('.lt'); setOpen(r, !r.classList.contains('open')); }
+    else {
+      const ls = [...x.closest('section').querySelectorAll('.lt.done')];
+      const open = ls.some(r => !r.classList.contains('open'));
+      ls.forEach(r => setOpen(r, open));
+    }
+    renderLearn();
+  });
   const renderAll = () => { renderChapters(); renderTracker(); renderStats(); renderLearn(); };
   renderAll();
 
@@ -6023,7 +6060,10 @@ struct Point: Hashable { let r: Int; let c: Int }
     const t = e.target;
     if (t.matches('.lt input')) {
       if (t.checked) learn.add(t.dataset.id); else learn.delete(t.dataset.id);
+      const r = t.closest('.lt');
+      if (t.checked) setOpen(r, false);
       save(); renderLearn();
+      if (t.checked && r.getBoundingClientRect().top < 0) r.scrollIntoView({ block: 'start' });
     } else if (t.matches('.pr input[type=checkbox]')) {
       const id = t.dataset.id;
       if (t.checked) { done.add(id); when[id] = today(); } else { done.delete(id); delete when[id]; }
@@ -6289,6 +6329,8 @@ struct Point: Hashable { let r: Int; let c: Int }
     if (!el) return;
     for (let d = el.parentElement; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true;
     if (el.tagName === 'DETAILS') el.open = true;
+    const fl = el.closest('.lt.lesson.done:not(.open)');
+    if (fl && el.tagName !== 'H3') fl.querySelector('.ltx').click();
     el.scrollIntoView({ block: el.tagName === 'SECTION' ? 'start' : 'center' });
     el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
     if (narrow.matches) setSide(false); else railBlur();
